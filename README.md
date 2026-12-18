@@ -6,9 +6,11 @@ Turn a five-minute conversation about your engineering work into a dated record 
 
 **Download [progress.html](progress.html) and open it in a browser.** On GitHub, use the download button on the file page. This one file works offline without Git, Python, an account or a connection to an AI service.
 
-1. Choose **Start a check-in**. Describe one thing you personally did. Give a reason if you know it. You can leave the codes blank.
+1. Choose **Start a check-in**. Describe one thing you personally did. Give a reason if you know it. **Check for a possible code** offers a question based on English wording in your action. Accept a suggestion only if it fits. Leaving the codes blank is fine.
 2. Select **Add to journal**. For a follow-up interview, choose **Ask AI coach** on the decision. Review the text and paste it into your approved chat. Only that decision goes into the prompt. Return to **Edit decision** to record any changes.
 3. Use **Download history** and check the file saved to a private location. Nothing is stored automatically. Next time choose **Open evidence file** and pick the latest copy. Use **Download note** for a single Markdown entry.
+
+The offline check uses conservative rules. It can miss relevant work or misunderstand a sentence. [See the measured results and limitations](benchmark/README.md). AI coaching is optional and runs in your own chat.
 
 ## Prefer starting in chat?
 

@@ -25,7 +25,7 @@ def run():
         assert page.locator("#total").inner_text() == "3"
         for tile in page.locator(".tile").all():
             tile.click()
-            assert page.locator(".question").inner_text().endswith("?")
+            assert page.locator("#details .question").inner_text().endswith("?")
             if not page.locator("article").count():
                 details = page.locator("#details").inner_text()
                 assert "Possible next step" in details and "undefined" not in details

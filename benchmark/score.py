@@ -10,9 +10,9 @@ HERE = Path(__file__).resolve().parent
 CODES = "A1 A2 B1 B2 B3 C1 C2 C3 C4 D1 D2 D3 E1 E2 E3 E4 E5".split()
 
 
-def load():
+def load(filename="cases.txt"):
     items = {}
-    for line in (HERE / "cases.txt").read_text(encoding="utf-8").splitlines():
+    for line in (HERE / filename).read_text(encoding="utf-8").splitlines():
         code, text = line.split("|")
         key = hashlib.sha256(text.encode()).hexdigest()[:10]
         if not text.strip() or code not in [*CODES, "-"] or key in items:
@@ -72,8 +72,9 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["export", "baseline", "score"])
     parser.add_argument("file", nargs="?", type=Path)
     parser.add_argument("--errors", action="store_true")
+    parser.add_argument("--challenge", action="store_true")
     args = parser.parse_args()
-    cases = load()
+    cases = load("challenge.txt" if args.challenge else "cases.txt")
     inputs = {k: text for k, (_, text) in cases.items()}
     if args.mode == "export":
         print(json.dumps(inputs, indent=2))

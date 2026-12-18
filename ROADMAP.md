@@ -12,6 +12,10 @@ The target is a private journal an engineer can use without Git and without an a
 - [ ] Support Notion and chat-only users with tested transfer paths. Do not require a live workspace to try the product.
 - [ ] Test a fresh checkout, review privacy and accessibility, run regressions and report residual risks. Keep commits local.
 
+## 18 December 2026 · Offline mapping checks
+
+Added opt-in wording checks that present one interview question and require a separate click to add a code. Read the [measured results](benchmark/README.md) before interpreting the numbers. Early testing found frequent suggestions on quoted or retracted work and on administrative tasks. Required a direct account, domain context and no clear ownership conflict. Retested 177 distinct cases and 1,020 attribution variants. The separate in-session AI comparison was unblinded. Independent model performance remains unknown.
+
 ## 18 December 2026 · Single-file onboarding
 
 The offline page can now start a journal, edit a decision, retain revisions, withdraw a claim, prepare a focused chat prompt and export both individual notes and the complete private file. The code prompts are checked against the maintained sheet. A local Chrome run of `python tests/checkin.py --paced` at 390 × 844 CSS pixels used fictional text at 300 ms per character. It took 29.3 s to open the file, enter an alias, action and rationale, and download the first journal. A reload, file import, second entry with a follow-up and download took 40.8 s. The first attempt hit a harness timeout of five seconds for typing a sentence. Only the typing action timeout was raised. Both checks retain the 180 s / 300 s limits. These are prepared examples. Human reading, thinking, finding the project, a real phone keyboard and optional chat latency were not tested.

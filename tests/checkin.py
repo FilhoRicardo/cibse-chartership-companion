@@ -45,6 +45,9 @@ def run():
         enter("project", "Library")
         enter("action", "I compared the supply sensor with a second logger.")
         enter("reason", "The graph was flat during warm-up.")
+        click("Check for a possible code")
+        assert "Possible B2" in page.locator("#suggestion").inner_text()
+        assert page.locator("#codes").input_value() == ""
         click("Add to journal")
         file = save()
         elapsed = perf_counter() - start
@@ -76,7 +79,9 @@ def run():
         assert "B2 What investigation" in prompt and "E5 What ethical" in prompt
         click("Close")
         library.get_by_text("Edit decision").click()
-        page.locator("#codes").fill("B2")
+        click("Check for a possible code")
+        click("Add B2 for review")
+        assert not page.locator("#confirmRecord").is_checked()
         page.locator("#confirmRecord").check()
         click("Update journal")
         assert "source" in page.locator("#issue").inner_text()
@@ -92,7 +97,10 @@ def run():
         click("New decision")
         page.locator("#action").fill("We implemented the change.")
         assert "yours" in page.locator("#probe").inner_text()
+        click("Check for a possible code")
+        assert "No clear match" in page.locator("#suggestion").inner_text()
         page.locator("#action").fill(first["action"])
+        assert page.locator("#suggestion").is_hidden()
         click("Add to journal")
         assert "already recorded" in page.locator("#issue").inner_text()
         click("Cancel")

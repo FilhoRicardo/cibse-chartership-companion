@@ -4,6 +4,15 @@ from benchmark.score import CODES, baseline, load, score, unique
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_challenges(self):
+        challenge = load("challenge.txt")
+        negatives = load("near-misses.txt")
+        self.assertEqual(len(challenge), 37)
+        self.assertEqual(set(c for c, _ in challenge.values()), {*CODES, "-"})
+        self.assertEqual(len(negatives), 20)
+        self.assertTrue(all(c == "-" for c, _ in negatives.values()))
+        self.assertEqual(len(set(load()) | set(challenge) | set(negatives)), 177)
+
     def test_corpus(self):
         cases = load()
         counts = Counter(code for code, _ in cases.values())

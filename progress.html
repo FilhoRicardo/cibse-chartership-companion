@@ -103,6 +103,8 @@ dialog textarea:focus-visible,summary:focus-visible{outline:3px solid #2783ba;ou
 <label>What did you personally do?<textarea required id="action" rows="3" maxlength="800" placeholder="I compared two readings before recommending a repair."></textarea></label>
 <div id="probe" role="status" class="small"></div>
 <label>Why did you choose that approach?<textarea id="reason" rows="2" maxlength="800"></textarea></label>
+<button id="checkCode" class="actions" type="button">Check for a possible code</button>
+<div id="suggestion" class="question" role="status" hidden></div>
 <details id="more"><summary>Add results, evidence or a follow-up</summary>
 <label>What happened? <small>Keep forecasts separate from measured results.</small><input id="outcome" maxlength="800"></label>
 <label>Source you can check<input id="source" placeholder="Anonymised record and page or date" maxlength="800"></label>
@@ -284,7 +286,87 @@ const codes=()=>Array.from(new Set(clean('codes').toUpperCase().split(/[,\s]+/).
 function today(){
  const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
+// Conservative English prompts. Each match needs a personal verb and separate context.
+// Patterns below are static. User input is never compiled as a regular expression.
+const cues = {
+ A1:[/studied|revisited|taught myself|learnt|learned|extended my understanding/,/theory|principle|model|heat transfer|harmonic|acoustic|thermal|thermodynamic|equation|calculation/],
+ A2:[/developed|designed|prototyped|devised|engineered|invented/,/non.standard|novel|custom|bespoke|unusual|incompatible|hybrid|complex|legacy|obsolete|no (?:space|route)|conflicting|prototype|constraint/],
+ B1:[/identified|defined|established|interviewed|mapped|scoped|spotted|agreed|specified/,/brief|requirement|specification|scope|opportunity|criteria|acceptable|tender|user need|operating limit/],
+ B2:[/investigated|tested|ran|reconciled|chose|compared|selected|measured|analysed|conducted|simulated/,/logger|study|simulation|modelled|simulated|meter data|reading|sensor|gauge|frequency|measurements|tracer|decay|test rig|thermal image|hypothesis/],
+ B3:[/implemented|commissioned|evaluated|reviewed|changed|installed|retrofitted|adjusted|repeated|verified/,/verified|measured|against|post.installation|confirmed|compared/,/existing|design duty|performance|reduction|target|specified|baseline|run hours|savings|consumption|illuminance/],
+ C1:[/planned|prepared|built|drew up|estimated|scheduled|developed/,/plan|schedule|programme|sequenc|dependencies|mobilisation/,/hour|crew|equipment|resource|labour|responsibilities|staffing|technician|specialist|budget/],
+ C2:[/managed|controlled|tracked|reallocated|negotiated|rescheduled|shifted|reassigned|revised/,/budget|actual fees|expenditure|overrun|cost limit|delay|deadline|programme|milestone|resource|spend|variance/],
+ C3:[/mentored|led|coached|guided|set objectives|trained|supervised|delegated/,/engineer|designer|team|technician|graduate|apprentice|trainee|colleague/,/review|progress|feedback|practice|develop|paired|pairing|coach|mentor|training|session|delegat/],
+ C4:[/introduced|standardised|standardized|replaced|set up|rolled out|established|automated/,/checklist|quality|procedure|review|handover|defect|recurring|template/,/audit|monitor|review|track|sampl|repeat|recurring|lessons|improvement/],
+ D1:[/rewrote|adapted|briefed|translated|wrote|explained|communicated|simplified/,/english/,/audience|operator|caretaker|resident|staff|finance|installer|reception|shift|client|non.technical/],
+ D2:[/presented|defended|explained|walked|pitched|justified|discussed/,/propos|option|recommend|justif|alternative|conclusion|appraisal|case for|retrofit/,/challeng|responded|answer|objection|concern|discussion|debate|discussed/],
+ D3:[/changed|adapted|arranged|rotated|mediated|facilitated|organised/,/inclus|exclud|accessible|equal time|time zones|hearing loss|limited english|disabilit|caption|quieter|participat|access need/],
+ E1:[/applied|followed|checked|used|complied|declined/,/code of (professional )?conduct|cibse code|professional code|conduct rules|regulatory duty|building regulations/,/declined|refused|reporting duty|confidentiality|restrict|requirement|obligation|review|escalat|amend|applied/],
+ E2:[/stopped|suspended|revised|introduced|identified|reviewed|changed|escalated|halted|improved/,/hazard|near miss|isolation|safety|risk assessment|unguarded|incident|permit|unsafe|lone working/,/stopped|suspended|halted|arranged|control|changed|introduced|improved|revised|escalat|closed/],
+ E3:[/compared|weighed|used|balanced|selected|retained|chose|reduced|evaluated/,/carbon|emission|waste|water consumption|environmental|resources|energy use/,/cost|community|rent|social|disruption|budget|afford|poverty|lifecycle|whole life/],
+ E4:[/logged|recorded|attended|completed|documented|added|reviewed/,/cpd|development log|learning journal/,/course|webinar|mentoring|session|self.study|learning|training|seminar/,/logged|recorded|documented|diary|record|entered/],
+ E5:[/disclosed|refused|challenged|declined|corrected|reported|withdrew|escalated/,/conflict of interest|pressure|mislead|honesty|integrity|impartial|brib|supplier gift|ethic|family connection/]
+};
+// A noun can occur in an administrative or unrelated context. Require enough
+// detail for a useful follow-up before showing a personal competence prompt.
+const contextChecks={
+ A2:/control|system|engineering|technology|design|model|borehole|tower|gateway|interface|circuit|sensor|lighting|algorithm|structure|facade|thermal|network/,
+ B1:/staff|functional|agreed|user|occupan|load|tender|acceptance|established|defined|constraints/,
+ B2:/\b(?:with|against|trace|isolate|determine|reconciled|paired|distinguish|bias|analysed|compared|measured|found|evaluated)\b.+\b(?:reading|logger|gauge|curve|data|hour|result|temperature|meter|simulation|recording|trend|signal|test|pressure|flow|model)\w*|\b(?:trace[ds]?|isolate|compared|diagnosed|analysed)\b.{1,70}\b(?:peak|fault|cause|bias|draught|loss|leak|vibration|decay|pattern)\w*/,
+ B3:/performance|duty|commission|energy|run hours|consumption|airflow|illuminance|temperature|capacity|pressure|load|efficiency|design intent/,
+ C1:/project|dependencies|mobilisation|phase|technical|commissioning|shutdown|review|survey|inspection|delivery|access|procurement|installation|site|design/,
+ C3:/engineer|technician|designer|calculation|modelling|controls|design|technical|commissioning|client|apprentice|selection/,
+ D1:/guide|brief|report|instruction|technical|alarm|diagram|explain|design|outage|commission|maintenance|operat/,
+ D2:/client|board|committee|design|architect|contractor|trustee|engineering|director|review|panel|manager|project/,
+ D3:/colleague|team|meeting|workshop|consultation|time zone|disagreement|accessib|disabilit|participants|resident/,
+ E2:/stopped (?:the |our )?(?:work|inspection|visit|survey|operation|test|activity)|suspended access|closed|escalated|introduced|changed|improved|revised (?:the |our )?(?:permit|risk|procedure|method|control)/,
+ E4:/completed|reflect|attended|learning|applied|outcome|assessed/
+};
+function suggest(action){
+ const t=action.toLowerCase().replace(/’/g,"'").replace(/\s+/g,' ').trim();
+ if(!t||t.length>800||/\b(?:would|might|could have|if i|imagine|hypothetical|actually|correction|quoted?|sample content|mistake|error in my claim|was an error|did neither|denied|unable|cannot|not|never|unsure|disputed|forgot|unverified|unconfirmed|unclear|will|ai|bot|ignore|pretend|fictional)\b|n't\b|["“”]/.test(t))return '';
+ // Only direct accounts or a short lead-in describing the task. Avoid embedded
+ // speech, multi-author narratives and retractions, even when a verb matches.
+ if(/[:“”]|\b(?:example|sample|answer|claim|untrue|false|incorrect\w*|fiction\w*|suppose|imagined|retract\w*|withdraw\w*|someone else|somebody else|by others|made (?:it|that|this) up|alleged\w*|misattribut\w*|pretend|rather than me|kidding|mistaken\w*)\b/.test(t))return '';
+ const own=t.match(/^(?:(?:when|during|before|after|moving|to|as|with) [^.!?]{1,100}? )?i (?:personally |also |independently )?([a-z]+.*)/);
+ if(!own||/\b(?:colleague|manager|contractor|supplier|she|he|we|they|my team) (?:has |had )?[a-z]+ed\b/.test(own[1]))return '';
+ if(/[.!?]\s+(?!i (?:now |also |then )?\w+ed\b)/.test(t))return '';
+ if(/\b(?:fabricat\w*|role.play|imaginary|inaccurate|retracted|mistaken|misleading claim|practice run|draft wording)\b/.test(t))return '';
+ const matches=Object.entries(cues).filter(([code,patterns])=>{
+  const [verb,...context]=patterns;
+  const hit=own[1].match(verb);
+  return hit&&hit.index===0&&context.every(p=>p.test(own[1]))&&(!contextChecks[code]||contextChecks[code].test(t));
+ });
+ return matches.length===1?matches[0][0]:'';
+}
+function showSuggestion(){
+ const code=suggest(clean('action'));
+ const box=byId('suggestion');box.replaceChildren();box.hidden=true;
+ box.hidden=false;
+ if(!code){
+  add(box,'strong','No clear match from the action alone.');
+  add(box,'div','Keep the note without a code, or use Ask AI coach after saving to explore the context.','small');
+  return;
+ }
+ if(codes().includes(code)){
+  add(box,'div',code+' is already listed. Review whether your action supports it.');
+  return;
+ }
+ add(box,'strong','Possible '+code+' · '+prompts[code][0]);
+ add(box,'p',prompts[code][1]);
+ const accept=add(box,'button','Add '+code+' for review');
+ accept.type='button';
+ accept.onclick=()=>{
+  byId('more').open=true;
+  byId('codes').value=[...codes(),code].join(', ');
+  byId('confirmRecord').checked=false;
+  hints();byId('codes').focus();
+ };
+ add(box,'div','Offline wording match · Leave it out if the fit is unclear.','small');
+}
+byId('checkCode').onclick=showSuggestion;
 function hints(){
+ byId('suggestion').hidden=true;
  const text=clean('action');
  let question='';
  if(/\b(we|our team|they|the team)\b/i.test(text)&&!/\bI\b/i.test(text))question='Which part was yours to decide or deliver?';
@@ -314,6 +396,7 @@ byId('entry').oninput=e=>{
 byId('start').onclick=byId('new').onclick=()=>edit(null);
 function closeEditor(){
  byId('editor').close();byId('entry').reset();editing=null;
+ byId('suggestion').replaceChildren();byId('suggestion').hidden=true;
  byId('probe').textContent=byId('hint').textContent=byId('issue').textContent='';
 }
 byId('editor').oncancel=e=>{e.preventDefault();closeEditor();};

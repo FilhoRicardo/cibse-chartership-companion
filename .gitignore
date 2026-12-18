@@ -35,6 +35,10 @@
 !/tests/test_benchmark.py
 !/benchmark/
 !/benchmark/cases.txt
+!/benchmark/challenge.txt
+!/benchmark/near-misses.txt
+!/benchmark/browser.py
+!/benchmark/review.json
 !/benchmark/score.py
 !/benchmark/performance.py
 !/benchmark/README.md

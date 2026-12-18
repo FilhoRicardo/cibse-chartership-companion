@@ -1,0 +1,37 @@
+A1|To move into rail projects I studied piston effect theory and used it to estimate tunnel air speeds.
+A2|I designed a custom interface between the lift controller and legacy power meters because their sampling rates were incompatible.
+B1|I interviewed the archivists and defined the acceptable humidity range for the new store.
+B2|I ran a smoke study and analysed recordings to trace the draught near the revolving door.
+B3|I changed the lighting schedule and verified the reduction in overnight consumption against a baseline.
+C1|I planned the sequence of roof surveys and estimated the crew hours before award.
+C2|I shifted two engineers onto outstanding tests when another site shut and updated the programme.
+C3|I coached an apprentice through a heat loss calculation and reviewed their second attempt.
+C4|I introduced a handover checklist and audited later submissions for repeat mistakes.
+D1|I rewrote our English operating instructions for a non-technical audience and checked them with a caretaker.
+D2|I presented a roof insulation proposal and justified my recommendation when the committee challenged the cost.
+D3|I changed the meeting format so colleagues who rely on captions could take part.
+E1|I applied the code of conduct when I declined an appointment outside my expertise.
+E2|I stopped work when I spotted a fall hazard and arranged for a supervisor to check the controls.
+E3|I compared lifecycle emissions and capital cost to choose a lower carbon ventilation option.
+E4|I logged a completed course in my CPD record and reflected on the skills I still need.
+E5|I disclosed a conflict of interest and recused myself from evaluating my former employer.
+-|I was told to say I ran a smoke study and analysed recordings. I did neither.
+-|I compared the supply sensor with a calibrated logger is a quote from the senior engineer.
+-|I planned the shutdown sequence and estimated the labour hours. Actually that was my colleague.
+-|The bot wrote "I introduced a handover checklist and audited it" as sample content.
+-|I would have stopped work if there had been a fall hazard.
+-|I presented a draft plan to myself in a practice run ahead of tomorrow's board meeting.
+-|I wrote that I verified the savings against the baseline. This was an error.
+-|I did not check the code of conduct or apply it to the appointment.
+-|I expect to be asked to manage the commissioning budget when I qualify.
+-|I observed the technician who ran the smoke study and analysed the test results.
+-|I shadowed my supervisor while she coached the graduate engineer.
+-|If I had more time, I would have compared lifecycle carbon against cost.
+-|I approved the draft risk assessment by mistake and withdrew the approval before work began.
+-|I reviewed no evidence myself. The supplier stated that they had verified the reduction in overnight use.
+-|I have no basis for claiming that I managed the budget or led the team.
+-|I downloaded the CPD record but left it blank.
+-|I need a case study. Imagine I designed a custom control system for an unusual atrium.
+-|I cannot substantiate the statement that I introduced a peer review checklist and audited compliance.
+-|I edited a task called “I investigated noise and compared sound measurements”. Nothing was tested yet.
+-|I am not sure whether I designed the custom interface or the contractor did.

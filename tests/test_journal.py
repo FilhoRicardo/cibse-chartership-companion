@@ -26,6 +26,20 @@ class JournalTests(unittest.TestCase):
         self.assertIn("Correction — pending", note)
         self.assertEqual(note.count("# CIBSE Journal"), 1)
 
+    def test_windows_retry(self):
+        body = "## What I did\r\nI reviewed a record.\r\n"
+        journal.append(self.day, False, body)
+        journal.append(self.day, False, body)
+        note, = journal.review(self.day, self.day)
+        self.assertEqual(note.count("I reviewed a record."), 1)
+        self.assertNotIn(b"\r\r\n", (journal.storage() / journal.name(self.day)).read_bytes())
+
+    def test_redirected_home(self):
+        with patch.object(Path, "is_symlink", return_value=True):
+            with self.assertRaises(ValueError):
+                journal.append(self.day, False, "private")
+        self.assertEqual(list(self.home.iterdir()), [])
+
     def test_cross_year_week(self):
         journal.append(self.day, True, "Weekly review")
         journal.append(date(2025, 12, 31), True, "Earlier detail")

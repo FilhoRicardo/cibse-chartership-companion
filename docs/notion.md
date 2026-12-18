@@ -34,6 +34,8 @@ For weekly reviews link the original daily pages. Carry forward only unresolved 
 
 ## Monthly evidence and offline review
 
+For a simple handover, open your own evidence file in the offline journal and choose a week or month. **Download period review** produces Markdown with dated decision IDs, revisions, source status, counts and follow-ups. Review it before copying into an approved private page. Keep the same page for a period. Reconcile IDs and mark superseded claims explicitly, especially after withdrawals. An absent row alone is insufficient reason to remove an existing note. No connector is needed for this manual transfer.
+
 If the engineer wants a separate private evidence database, use one row per decision revision with the [evidence fields](evidence.md). Use id as title, revision as number, date as a date without time, codes as multi-select, status as select and the remaining fields as text. Use an exact ID plus revision lookup before creating a row. Never overwrite an earlier correction. Search all pages for later revisions before filtering by month. If the connector cannot do this reliably, use the existing journal notes to prepare a private draft instead.
 
 For an offline transfer, map a private CSV export to this exact header, retaining all revisions in order. Remove unrelated columns, use ISO dates and quote cells containing commas. The converter expects this mapped form. It does not interpret localised dates or infer properties.

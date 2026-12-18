@@ -110,8 +110,40 @@ class EvidenceTests(unittest.TestCase):
         dates = ("2026-03-01", "2026-03-31")
         self.assertEqual(json.loads(run("list", *dates)), [record])
         self.assertIn("B2 | 0 confirmed | 1 suggested", run("summary", *dates))
+        self.assertEqual(json.loads(run("brief", *dates))["recent"], [record])
         self.assertEqual(list(journal.review(date.min, date.max)), [])
         self.assertEqual(journal.profile(), "")
+
+    def test_returning_engineer(self):
+        day = date(2026, 3, 10)
+        journal.append(day, False, "Controls engineer. Friday reviews.", is_profile=True)
+        journal.append(day, False, "## Open for next time\nWho tested the controls?")
+        journal.append(day, True, "Correction — my colleague tested the controls.")
+        ev.write([row(status="confirmed")], approve=True)
+        ev.write([row(revision=2, status="withdrawn", codes=[], action="I did not own this.")])
+        ev.write([row(id="new-brief", action="I defined night hours.", codes=["B1"])])
+        for start, end in [(day, day), (date(2026, 3, 9), date(2026, 3, 15)),
+                           (date(2026, 3, 1), date(2026, 3, 31))]:
+            output = ev.brief(start, end)
+            self.assertEqual(output["decisions"], 1)
+            self.assertNotIn("library-reset", str(output))
+            self.assertNotIn("Friday reviews", str(output))
+            self.assertNotIn("tested the controls", str(output))
+            self.assertIn("B1 | 0 confirmed | 1 suggested", output["summary"][2])
+            self.assertIn("B2 | 0 confirmed | 0 suggested", output["summary"][3])
+            context = ev.brief(start, end, with_notes=True, with_profile=True)
+            self.assertIn("Friday reviews", context["profile_excerpt"])
+            self.assertIn("my colleague", context["handover"])
+
+    def test_large_brief_discloses_truncation(self):
+        journal.append(date.today(), False, "A" * 2500, is_profile=True)
+        ev.write([row(id=f"work-{i}", reason="R" * 700) for i in range(50)])
+        out = ev.brief(date.min, date.max, with_profile=True)
+        self.assertTrue(out["earlier_profile_text_omitted"])
+        self.assertLessEqual(len(json.dumps(out["recent"])), 6020)
+        self.assertGreater(out["details_omitted"], 0)
+        self.assertEqual(len(out["recent"]) + out["details_omitted"], 50)
+        self.assertIn("50 suggested", out["summary"][3])
 
     def test_documented_example(self):
         guide = (journal.REPO / "docs/evidence.md").read_text(encoding="utf-8")

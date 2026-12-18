@@ -9,7 +9,9 @@ REPO = Path(__file__).resolve().parent
 
 
 def storage():
-    home = (Path.home() / ".cibse-journal").resolve()
+    home = Path.home().resolve() / ".cibse-journal"
+    if home.is_symlink() or home.resolve() != home:
+        raise ValueError("Use a private journal directory without links or junctions.")
     if home.is_relative_to(REPO) or any((p / ".git").exists() for p in (home, *home.parents)):
         raise ValueError("Choose a home directory outside Git repositories.")
     return home
@@ -34,7 +36,7 @@ def profile():
 
 
 def append(day, weekly, body, *, is_profile=False):
-    body = body.strip()
+    body = body.replace("\r\n", "\n").replace("\r", "\n").strip()
     if not body:
         raise ValueError("Nothing to save.")
     root = storage()

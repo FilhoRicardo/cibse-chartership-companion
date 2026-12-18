@@ -62,6 +62,36 @@ def run():
         page.wait_for_function("document.querySelector('#total').textContent === '0'")
         upload([second])
         page.wait_for_selector("#status.error")
+        # A Monday-based week can span two months and calendar years.
+        feb = dict(first, id="outside", date="2026-02-01", project="Outside scope")
+        dec = dict(first, id="dec", date="2025-12-31", action="Old version", project="Year end")
+        fix = dict(dec, revision=2, action="I checked the meter readings.", codes=["B1"])
+        jan = dict(first, id="jan", date="2026-01-02", project="January")
+        dropped = dict(jan, id="removed", project="Retracted")
+        upload([dec, jan, feb, fix, dropped, dict(dropped, revision=2, codes=[], status="withdrawn")])
+        page.wait_for_selector("article:has-text('Year end')")
+        page.locator("#period").select_option("w:2025-12-29")
+        assert page.locator("#total").inner_text() == "2"
+        page.locator("#reviewChat").click()
+        text = page.locator("#promptText").input_value()
+        assert "Year end" in text and "January" in text
+        assert all(s not in text for s in ("Outside scope", "Retracted", "Old version"))
+        page.locator("#closeChat").click()
+        with page.expect_download() as downloaded:
+            page.locator("#reviewNote").click()
+        md = downloaded.value.path().read_text(encoding="utf-8")
+        assert "Year end" in md and "January" in md and "Outside scope" not in md
+        assert "| B1 | 1 | 0 |" in md and "Old version" not in md
+        for key in ["2025-12", "2025-12-31"]:
+            page.locator("#period").select_option(key)
+            assert page.locator("#total").inner_text() == "1"
+            assert "I checked the meter readings." in page.locator("#details").inner_text()
+        upload([dict(first, id=f"d-{i}", reason="R"*750) for i in range(50)])
+        page.wait_for_function("document.querySelector('#total').textContent === '50'")
+        page.locator("#reviewChat").click()
+        text = page.locator("#promptText").input_value()
+        assert "Partial detail" in text and "of 50" in text and len(text) < 10000
+        page.locator("#closeChat").click()
         page.locator("#clear").click()
         assert not errors, errors
         assert page.url.startswith("file:") and requests == [page.url], requests

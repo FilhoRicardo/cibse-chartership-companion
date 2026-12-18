@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
-from journal import check, storage
+from journal import check, handover, profile, storage
 
 CODES = "A1 A2 B1 B2 B3 C1 C2 C3 C4 D1 D2 D3 E1 E2 E3 E4 E5".split()
 FIELDS = "id revision date project action reason outcome source codes status next".split()
@@ -150,6 +150,33 @@ def summary(rows):
         yield f"{code} | {len(confirmed)} confirmed | {len(matching)-len(confirmed)} suggested | {pointer}"
 
 
+def brief(start, end, *, with_profile=False, with_notes=False):
+    """Return a bounded JSON context without mixing optional private sources."""
+    rows = select(read(), start, end)
+    result = {
+        "period": [start.isoformat(), end.isoformat()],
+        "decisions": len(rows),
+        "summary": list(summary(rows)),
+        "recent": [],
+    }
+    remaining = 6000
+    for row in rows:
+        size = len(json.dumps(row, ensure_ascii=False)) + 1
+        if size > remaining:
+            break
+        remaining -= size
+        result["recent"].append(row)
+    result["details_omitted"] = len(rows) - len(result["recent"])
+    if with_notes:
+        result["handover"] = handover(start, end)
+        result["handover_scope"] = "Open sections and corrections. Check dates in overlapping weeks."
+    if with_profile:
+        text = profile()
+        result["profile_excerpt"] = text[-2000:]
+        result["earlier_profile_text_omitted"] = len(text) > 2000
+    return result
+
+
 def notion_rows(stream):
     reader = csv.DictReader(stream, strict=True)
     if not reader.fieldnames or set(reader.fieldnames) != set(FIELDS) or len(reader.fieldnames) != len(FIELDS):
@@ -176,10 +203,13 @@ def main():
     commands.add_parser("from-csv", help="Convert a mapped private Notion CSV from stdin to JSON, no save")
     history = commands.add_parser("history", help="Read revisions for one decision")
     history.add_argument("id")
-    for command in ("list", "summary"):
+    for command in ("list", "summary", "brief"):
         p = commands.add_parser(command)
         p.add_argument("start", type=date.fromisoformat)
         p.add_argument("end", type=date.fromisoformat)
+        if command == "brief":
+            p.add_argument("--with-profile", action="store_true", help="Include approved recent profile text")
+            p.add_argument("--with-notes", action="store_true", help="Include open items from approved Markdown")
     args = parser.parse_args()
     try:
         if args.action == "update":
@@ -191,6 +221,8 @@ def main():
             result = notion_rows(sys.stdin)
         elif args.action == "history":
             result = [row for row in read() if row["id"] == args.id]
+        elif args.action == "brief":
+            result = brief(args.start, args.end, with_profile=args.with_profile, with_notes=args.with_notes)
         else:
             result = select(read(), args.start, args.end)
             if args.action == "summary":

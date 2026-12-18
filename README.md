@@ -72,7 +72,9 @@ Review the draft and correct anything you didn't personally do. Copy the approve
 
 Choose daily, weekly or a mix. A day without competence evidence is still worth recording.
 
-## Explore a month in your browser
+## Review a day, week or month
+
+Pick a **Period** to see your latest records for those decision dates. Weeks start on Monday. **Download period review** gives you a Markdown summary for your own notes or a private Notion page. **Review period with AI** prepares an editable prompt with counts for the full selection and recent examples. Redact it before sharing. Neither export includes older revisions or withdrawn decisions.
 
 Choose **Try fictional data** in [progress.html](progress.html). Pick a competence to see the engineering decisions behind it. Select **Clear** to leave the demo. You can [bring your own evidence](docs/evidence.md) from chat, Markdown or [Notion](docs/notion.md). Suggested mappings stay separate from the ones you confirm.
 

@@ -10,6 +10,8 @@ Turn a five-minute conversation about your engineering work into a dated record 
 2. Select **Add to journal**. For a follow-up interview, choose **Ask AI coach** on the decision. Review the text and paste it into your approved chat. Only that decision goes into the prompt. Return to **Edit decision** to record any changes.
 3. Use **Download history** and check the file saved to a private location. Nothing is stored automatically. Next time choose **Open evidence file** and pick the latest copy. Use **Download note** for a single Markdown entry.
 
+Want to pick up a conversation later? **My profile** lets you save your role, focus, review preferences and a checkpoint in a separate private file. Next time choose **My profile → Open profile → Use in this tab**. Select **Add my profile to this prompt** only when you want those details included. **Clear** removes both the journal and the profile from the tab. It leaves downloaded files alone.
+
 The offline check uses conservative rules. It can miss relevant work or misunderstand a sentence. [See the measured results and limitations](benchmark/README.md). AI coaching is optional and runs in your own chat.
 
 ## Prefer starting in chat?

@@ -4,6 +4,8 @@ Download [progress.html](../progress.html), open it in a browser and select **Tr
 
 ## Add a decision directly in your browser
 
+The optional browser profile is a separate profile.json download. It is never included in the decision history. A profile loaded in a tab remains available when switching files until you clear it. Use **Clear** between people or journals. The Python helper and chat guide use Markdown profiles. Transfer preferences manually between formats after checking their scope.
+
 Choose **Start a check-in** for a new journal or **Open evidence file** to continue an existing one. For each new decision record your personal action and the date. Optional details include your reason, source and an open item. **Add to journal** updates the tab. **Ask AI coach** prepares an editable prompt for one decision. Only paste it into an approved service after checking for identifying details. This is a manual exchange. The offline page has no model or external requests.
 
 Use **Edit decision** when you clarify an existing record. Changes require fresh confirmation to keep a confirmed status. **Withdraw decision** removes it from the current view and totals. All prior revisions stay in the history. **Download history** saves the whole journal across all months, including withdrawn decisions. Check the download before closing, especially on mobile. **Download note** exports only the selected entry for reading. A downloaded note cannot restore the journal.

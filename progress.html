@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Evidence review · CIBSE Journal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142f36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 30px}
+header,.row,.tools,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #c9d6d3;padding-bottom:22px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.7px}.brand span{color:#087566}
+.small,small,footer{font-size:14px;color:#496467}
+button,input,select{font:inherit;border:1px solid #aebfbd;border-radius:8px;color:inherit;background:white;padding:8px 13px;cursor:pointer}
+button:hover,select:hover{border-color:#087566}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2783ba;outline-offset:3px}
+.primary{color:white;background:#096657;border-color:#096657;font-weight:600}
+h1{font-size:clamp(30px,4vw,46px);margin:26px 0 0;letter-spacing:-1.6px;line-height:1.2}
+h2{font-size:21px;letter-spacing:-.6px;margin:0}h3{margin:8px 0;font-size:17px}
+p{margin:8px 0 16px}
+#status{background:#e2eeeb;border-radius:8px;padding:10px 14px;font-size:14px}
+#status.error{background:#ffdfdb;color:#842217}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stat,.panel{background:white;border:1px solid #d5e0dc;border-radius:15px;padding:21px}
+.stat b{font-size:33px;display:block;letter-spacing:-1px;line-height:1.3}
+.stat span{font-size:14px;color:#496467}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.legend{justify-content:flex-start;font-size:13px;margin:17px 0;color:#43595d}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#eff3f3;border:1px solid #c5d3d4;margin-right:6px;border-radius:3px}
+.legend span:first-child:before,.confirmed{background:#096657;color:white;border-color:#096657}
+.legend span:nth-child(2):before,.suggested{background:#ffe5ac;color:#633f00;border-color:#ebcd8f}
+.group{display:grid;grid-template-columns: minmax(114px,1.8fr) repeat(5,minmax(0,1fr));gap:7px;align-items:center;margin-bottom:10px}
+.group strong{font-size:14px;line-height:1.3}
+.tile{padding:9px 0;font-weight:740;font-size:16px;border:1px solid transparent}
+.tile span{display:block;font-size:11px;font-weight:500}
+.tile[aria-pressed=true]{outline:2px solid #142f36;outline-offset:2px}
+.none{background:#eff3f3;color:#4f666b}
+#details{overflow-wrap:anywhere}
+article{border-top:1px solid #d5e0dc;padding:15px 0 0;margin-top:18px}
+article p{margin:6px 0;font-size:15px}
+.tag{font-size:13px;border-radius:5px;padding:3px 8px;display:inline-block;font-weight:650}
+.question{border-left:3px solid #087566;background:#edf6f3;padding:12px 15px;margin-top:15px}
+footer{padding:20px 2px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:18px}}
+@media(max-width:560px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:25px}.stat span{font-size:12px}.panel{padding:14px}.group{grid-template-columns:repeat(5,1fr);gap:6px}.group strong{grid-column:1/-1}.tools{gap:8px}button{font-size:14px}}
+@media print{.tools,#open,.primary{display:none}.layout{display:block}.panel{margin-top:12px}article{break-inside:avoid}}
+</style>
+<main>
+<header><div class="brand">CIBSE <span>Journal</span></div>
+<div class="tools"><button id="sample">Try fictional data</button><button id="clear">Clear</button>
+<button class="primary" id="open">Open evidence file</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<div class="row"><h1>Evidence review</h1><label>Period &nbsp;<select id="period" aria-label="Period"><option value="">All dates</option></select></label></div>
+<p class="small">MCIBSE / CEng · Review your decisions and find one question worth following up.</p>
+<div id="status" role="status">Open a private evidence.json file or try the fictional example. Your records stay in this tab.</div>
+<div class="stats">
+<div class="stat"><b id="total">0</b><span>Distinct decisions</span></div>
+<div class="stat"><b id="count">0 / 17</b><span>Codes you confirmed</span></div>
+<div class="stat"><b id="pending">0</b><span>Decisions to review</span></div>
+</div>
+<div class="layout">
+<section class="panel"><h2>Competence map</h2>
+<div class="legend"><span>Confirmed by you</span><span>Suggested only</span><span>No record</span></div>
+<div id="grid"></div>
+<p class="small">Select a code to see its decisions and an interview question. Counts show confirmed decisions (✓) and suggestions (?) separately.</p>
+<button id="all">See all decisions</button>
+</section>
+<section class="panel" id="details" aria-live="polite"></section>
+</div>
+<footer>Independent reflection tool · Recorded evidence does not establish professional competence. Totals use the latest revision, grouped by the original decision date. Only imported records are shown. Clear the view when finished.</footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const groups=[
+ ['Knowledge',2],['Engineering solutions',3],['Leadership',4],['Communication',3],['Professional commitment',5]
+];
+const prompts={
+ A1:['Technical knowledge','Which principle did you revisit and how did it change your calculation?'],
+ A2:['Complex solutions','Which constraint ruled out a standard design?'],
+ B1:['Requirements','Whose requirement changed the brief, and why?'],
+ B2:['Investigation','What finding would have disproved your explanation?'],
+ B3:['Performance','Which comparison showed whether the installed design worked?'],
+ C1:['Planning','Which dependency set the order of work?'],
+ C2:['Delivery','What changed during delivery and how did you adjust resources?'],
+ C3:['Leadership','How did someone develop through your technical guidance?'],
+ C4:['Quality','What evidence showed the process improvement lasted?'],
+ D1:['Communication','How did you check your audience understood the technical point in English?'],
+ D2:['Proposals','Which challenge to your proposal was hardest to answer?'],
+ D3:['Inclusion','Whose perspective changed how you involved people?'],
+ E1:['Professional conduct','Which obligation changed your decision?'],
+ E2:['Safety','What hazard did you act on and who checked the control?'],
+ E3:['Sustainability','Which environmental, social and cost impacts did you balance?'],
+ E4:['Development','What did you record about how your learning changed your work?'],
+ E5:['Ethics','Which competing responsibilities shaped the decision?']
+};
+const opportunities={
+ A1:'Revisit one assumption in a calculation with a senior engineer and record what you learn.',
+ A2:'Ask to compare a standard option with an alternative for a constrained project.',
+ B1:'Offer to clarify one ambiguous requirement with an end user and document the agreed test.',
+ B2:'Ask to design a comparison that separates two plausible explanations for a fault.',
+ B3:'Agree a baseline and arrange a follow-up check on an implemented change.',
+ C1:'Draft a work plan for a small package with dependencies and estimated effort.',
+ C2:'Review planned and actual effort with the project lead and agree how to handle a variance.',
+ C3:'Offer to coach a colleague on a task and ask what feedback would help.',
+ C4:'Choose a recurring error and agree how to measure whether a process change helps.',
+ D1:'Ask a non-specialist to explain a technical note back in their own words.',
+ D2:'Bring two options to a design review and record the most important objection.',
+ D3:'Ask whose perspective is missing and adapt the next consultation accordingly.',
+ E1:'Discuss a relevant conduct provision with a mentor before the next sign-off.',
+ E2:'Ask the responsible supervisor to walk through the controls for an upcoming visit with you.',
+ E3:'Compare environmental, social and cost impacts for two realistic options.',
+ E4:'Record one completed learning activity and review its impact on your practice.',
+ E5:'Discuss a possible conflict of interest with a mentor. Keep any hypothetical case separate from experience.'
+};
+const example=[
+ ['air-test','2026-03-10','Library','I compared logger readings against two room sensors.','Identical readings conflicted with different occupancy patterns.','The logger readings differed.','Trend sheet 4',['B2'],'confirmed','Check the retest record.'],
+ ['brief','2026-03-12','Clinic','I agreed out-of-hours ventilation needs with staff.','The tender assumed daytime use.','I revised the brief.','Brief revision B',['B1'],'confirmed',''],
+ ['case','2026-03-21','Clinic','I presented the options and responded to questions on costs.','The board wanted to compare disruption across options.','Approval pending.','Minutes to confirm',['D2'],'suggested','Find the board minutes.'],
+ ['guide','2026-02-08','Library','I rewrote the handover guide in plain English.','The caretakers needed a shorter explanation.','Awaiting feedback.','Guide draft',['D1'],'suggested','Ask for feedback.'],
+ ['audit','2026-02-25','Workshop','I introduced monthly checks for missing valve tags.','Omissions recurred across drawings.','Fewer omissions in the next two issues.','Quality register',['C4'],'confirmed','']
+].map(([id,date,project,action,reason,outcome,source,codes,status,next])=>({id,revision:1,date,project,action,reason,outcome,source,codes,status,next}));
+let records=[], chosen='', request=0;
+const fields='id revision date project action reason outcome source codes status next'.split(' ');
+function parse(rows){
+ if(!Array.isArray(rows))throw Error('Expected an array of decisions.');
+ const current=new Map();
+ for(const [i,r] of rows.entries()){
+  const invalid=()=>{throw Error('Check record '+(i+1)+' and its revision history.');};
+  if(!r||Object.keys(r).length!==fields.length)invalid();
+  for(const key of fields){
+   if(!Object.hasOwn(r,key))invalid();
+   if(key==='codes'||key==='revision')continue;
+   const val=r[key];
+   if(typeof val!=='string'||val.trim()!==val||Array.from(val).length>800||/[\p{C}\p{Zl}\p{Zp}]/u.test(val))invalid();
+  }
+  if(!/^[a-z0-9][a-z0-9-]{0,59}$/.test(r.id)||!r.project||!r.action)invalid();
+  if(!/^\d{4}-\d\d-\d\d$/.test(r.date)||r.date.startsWith('0000')||!Number.isFinite(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date)invalid();
+  if(!Array.isArray(r.codes)||new Set(r.codes).size!==r.codes.length||r.codes.some(c=>typeof c!=='string'||!Object.hasOwn(prompts,c)))invalid();
+  if(!['confirmed','suggested','withdrawn'].includes(r.status))invalid();
+  if(r.status==='confirmed'&&(!r.reason||!r.source||!r.codes.length))invalid();
+  if(r.status==='withdrawn'&&r.codes.length)invalid();
+  if(r.revision!==(current.get(r.id)?.revision||0)+1||r.revision>999999)invalid();
+  current.set(r.id,r);
+ }
+ return [...current.values()].filter(r=>r.status!=='withdrawn').sort((a,b)=>b.date.localeCompare(a.date));
+}
+function add(parent,tag,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;
+}
+function render(){
+ const month=byId('period').value;
+ const rows=records.filter(r=>r.date.startsWith(month));
+ byId('total').textContent=rows.length;
+ byId('count').textContent=new Set(rows.filter(r=>r.status==='confirmed').flatMap(r=>r.codes)).size+' / 17';
+ byId('pending').textContent=rows.filter(r=>r.status==='suggested').length;
+ const grid=byId('grid');grid.replaceChildren();
+ groups.forEach(([label,n],index)=>{
+  const group=add(grid,'div','','group');add(group,'strong',label);
+  for(let i=1;i<=n;i++){
+   const code='ABCDE'[index]+i;
+   const hits=rows.filter(r=>r.codes.includes(code));
+   const confirmed=hits.filter(r=>r.status==='confirmed').length;
+   const state=confirmed?'confirmed':hits.length?'suggested':'none';
+   const btn=add(group,'button',code,'tile '+state);
+   add(btn,'span',confirmed?'✓ '+confirmed+(hits.length>confirmed?' · ? '+(hits.length-confirmed):''):hits.length?'? '+hits.length:'—');
+   btn.setAttribute('aria-pressed',String(chosen===code));
+   btn.setAttribute('aria-label',code+' '+prompts[code][0]+', '+confirmed+' confirmed, '+(hits.length-confirmed)+' suggested');
+   btn.onclick=()=>{
+    chosen=code;
+    grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    detail(rows);
+    if(matchMedia('(max-width:850px)').matches)byId('details').scrollIntoView({block:'start'});
+   };
+  }
+ });
+ detail(rows);
+}
+function detail(rows){
+ const el=byId('details');el.replaceChildren();
+ const filtered=rows.filter(r=>!chosen||r.codes.includes(chosen));
+ add(el,'h2',chosen?chosen+' · '+prompts[chosen][0]:'Decision history');
+ if(chosen)add(el,'div',prompts[chosen][1],'question');
+ if(!filtered.length)add(el,'p',chosen?'No record in this period. Possible next step — '+opportunities[chosen]:'Select a code for a practice question or load an evidence file.','small');
+ for(const r of filtered){
+  const card=add(el,'article','');
+  add(card,'small',r.date+' · '+r.id+' · revision '+r.revision);
+  add(card,'h3',r.project);
+  add(card,'span',(r.status==='confirmed'?'Confirmed by you':'To review')+' · '+(r.codes.join(', ')||'Unmapped'),'tag '+r.status);
+  add(card,'p',r.action);
+  for(const [label,key] of [['Reason','reason'],['Result','outcome'],['Source','source'],['Next','next']]){
+   if(r[key])add(card,'p',label+' — '+r[key],key==='source'?'small':'');
+  }
+ }
+}
+function load(data,msg,error=false){
+ records=parse(data);chosen='';
+ const sel=byId('period');sel.replaceChildren(new Option('All dates',''));
+ for(const m of new Set(records.map(r=>r.date.slice(0,7))))sel.add(new Option(m,m));
+ byId('status').textContent=msg;byId('status').className=error?'error':'';
+ render();
+}
+byId('period').onchange=render;
+byId('all').onclick=()=>{chosen='';render();};
+byId('sample').onclick=()=>{request++;load(example,'Fictional example · These records are for practice only.');};
+byId('clear').onclick=()=>{request++;load([],'View cleared. The original file is unchanged.');};
+byId('open').onclick=()=>byId('file').click();
+byId('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const token=++request;e.target.value='';
+ try{
+  if(f.size>10000000)throw Error('Use an evidence file smaller than 10 MB.');
+  const text=await f.text();if(token!==request)return;
+  let data;try{data=JSON.parse(text);}catch{throw Error('Invalid JSON. Open the full evidence.json file.');}
+  load(data,'Private file loaded locally · AI-assisted journal · Confirmed means reviewed by you.');
+ }catch(err){if(token===request)load([],err.message,true);}
+};
+render();
+</script></html>

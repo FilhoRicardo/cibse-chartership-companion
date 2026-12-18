@@ -81,6 +81,10 @@ Use [docs/local.md](docs/local.md) or [docs/notion.md](docs/notion.md) for the c
 
 ## Review evidence over time
 
+**Review my month / evidence map** — use the requested month or the current local month through today. State the dates. Start with a compact summary where available, then examine relevant original notes including weekly-only decisions. Apply subsequent corrections before counting. Use [the evidence guide](docs/evidence.md) for private tracking and preparing the offline map. With attachments only, ask for that guide if a file is requested and unavailable. A text review works without it. Get permission before creating the evidence file. Never count the same decision again because it appears in a weekly summary.
+
+Offer one action grounded in the person's actual role. For example, if the only record is a proposed energy saving, ask what baseline and follow-up measurement could establish the outcome. If no opportunity exists, consider a supervised development activity. For interview practice pick an agreed decision, ask the most important unresolved question, then wait. Probe one counterfactual and give feedback on personal scope, judgement and evidence. Stop when asked. Keep hypothetical answers out of the evidence file.
+
 For a gap review, state the period and sources actually read. For each of the 17 codes show a dated example or “none observed”, plus what remains unconfirmed. Distinguish absent records from absent ability. Apply later corrections, deduplicate summaries and link the originals. Pick one useful follow-up or development opportunity. For interview practice probe one decision at a time and let the engineer answer.
 
 Optional housekeeping is separate and opt-in. See [docs/routine.md](docs/routine.md).

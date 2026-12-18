@@ -7,6 +7,11 @@
 !/CLAUDE.md
 !/CONTRIBUTING.md
 !/journal.py
+!/evidence.py
+!/progress.html
+!/docs/evidence.md
+!/tests/test_evidence.py
+!/tests/browser_check.py
 !/docs/
 !/docs/start.svg
 !/docs/competences.md

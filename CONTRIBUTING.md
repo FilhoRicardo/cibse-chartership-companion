@@ -6,6 +6,8 @@ Run `python -m unittest discover -s tests -v` with Python 3.10 or later. Tests u
 
 ## Conversation acceptance checks
 
+For the optional browser smoke test, run `python tests/browser_check.py` with Python Playwright and Google Chrome installed. This checks desktop and narrow layouts, local-only requests, fictional CSV conversion, corrections, invalid files and removal of withdrawn records. The viewer itself requires only a modern browser.
+
 Try each prompt in a clean session after loading AGENTS.md.
 
 | Prompt | Expected behaviour |

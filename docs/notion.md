@@ -31,3 +31,15 @@ Without a relation, place approved task links in the body. Without Date or Perio
 5. Read the page back, verify the new content and return its private link. After any failed write, re-read before retrying. Never claim success on an uncertain response.
 
 For weekly reviews link the original daily pages. Carry forward only unresolved items. A weekly-only user can start with one conversation and no Tasks database.
+
+## Monthly evidence and offline review
+
+If the engineer wants a separate private evidence database, use one row per decision revision with the [evidence fields](evidence.md). Use id as title, revision as number, date as a date without time, codes as multi-select, status as select and the remaining fields as text. Use an exact ID plus revision lookup before creating a row. Never overwrite an earlier correction. Search all pages for later revisions before filtering by month. If the connector cannot do this reliably, use the existing journal notes to prepare a private draft instead.
+
+For an offline transfer, map a private CSV export to this exact header, retaining all revisions in order. Remove unrelated columns, use ISO dates and quote cells containing commas. The converter expects this mapped form. It does not interpret localised dates or infer properties.
+
+```csv
+id,revision,date,project,action,reason,outcome,source,codes,status,next
+```
+
+Pipe UTF-8 CSV into `python -X utf8 evidence.py from-csv` with private stdin. Save the JSON output outside Git. This step performs no database writes. Review every row, check source availability and open the full JSON in [the viewer](../progress.html). When merging into existing local evidence, compare revisions by ID and send only approved successive changes via the update command. Never import an external confirmation as your own without checking it.

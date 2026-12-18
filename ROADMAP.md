@@ -8,7 +8,7 @@ The target is a private journal an engineer can use without Git and without an a
 - [ ] Evaluate actual mapping suggestions and review false positives, missed evidence and ambiguity. Aim for ≥95% precision with substantial recall and zero unsupported credits. Publish conditions and limitations with results.
 - [ ] Exercise the first note in under three minutes and a returning reflection in under five. Document what was timed and what remains untested.
 - [ ] Keep local context bounded and preserve corrections across daily, weekly and monthly reviews. Verify profile consent, evidence ownership, source status and duplicate handling.
-- [ ] Provide visual progress with traceable gaps, development opportunities and interview follow-ups. Distinguish user confirmation from suggested evidence.
+- [x] Provide visual progress with traceable gaps, development opportunities and interview follow-ups. Distinguish user confirmation from suggested evidence.
 - [ ] Support Notion and chat-only users with tested transfer paths. Do not require a live workspace to try the product.
 - [ ] Test a fresh checkout, review privacy and accessibility, run regressions and report residual risks. Keep commits local.
 
@@ -19,6 +19,10 @@ At c8f1775 the 14 tests passed. Agent guide and prompts totalled 2,020 words. Th
 Checked the CIBSE Member PDF pages 1–7 and clarified B3 for existing systems, E1 for regulatory duties and E3 for economic impacts. Updated prompts now take 502 words. Added 85 positive and 35 insufficient-evidence vignettes and scorer tests. The lexical control scored 22 correct suggestions, 31 false positives, 63 misses and 12 unsupported suggestions (41.51% precision, 25.88% recall, 37.5% exact accuracy). Do not use the lexical control for live credit. This is a comparator, not an AI accuracy measurement. [Evaluation procedure](benchmark/README.md).
 
 Review found that the previous range reader enumerates all Markdown files even for yesterday, returns whole overlapping weeks and has no compact handover. Prioritise a bounded read and explicit period handling.
+
+## 18 December 2026 · Evidence review
+
+Added a private versioned evidence file, explicit confirmation gate, monthly summaries, offline competence map and a mapped CSV transfer for Notion. Browser verification used fictional records only. Checked all 17 interview prompts, gap opportunities, desktop and narrow width, monthly filtering, later corrections and withdrawal, malformed history, inert markup, a CSV round trip and absence of external requests. The initial browser test compared UNC hostname case literally. It now checks the single canonical file URL actually loaded. Unit tests cover retries, consent flag, failed replacement, conflicts, revision order and CLI reads. Confirmations remain user judgements. Existing Markdown is never silently converted. Live connector permissions and actual model accuracy remain unverified.
 
 ## 18 December 2026 · Short reads and handover
 

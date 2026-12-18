@@ -55,10 +55,16 @@ Review the draft and correct anything you didn't personally do. Copy the approve
 | “Open my day” | Unfinished items and an offer to make tasks |
 | “Close my day” | A journal entry from your account and approved tasks |
 | “Review my week” | A synthesis of daily entries, or a fresh interview if you skipped them |
+| “Review my month” | Confirmed and suggested decisions, a gap to explore and an interview question |
+| “Show my evidence map” | A private file for the offline viewer after you review the records |
 | “What am I missing?” | Examples by competence, uncertain claims and one development opportunity |
 | “Help me defend that decision” | A follow-up about your judgement, alternatives or evidence |
 
 Choose daily, weekly or a mix. A day without competence evidence is still worth recording.
+
+## Explore a month in your browser
+
+Download [progress.html](progress.html), open it and choose **Try fictional data**. Pick a competence to see the engineering decisions behind it. The viewer works offline. You can [bring your own evidence](docs/evidence.md) from chat, Markdown or [Notion](docs/notion.md). Suggested mappings stay separate from the ones you confirm.
 
 ## Where notes live
 

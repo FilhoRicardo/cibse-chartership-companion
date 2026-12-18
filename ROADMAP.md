@@ -5,12 +5,24 @@ The target is a private journal an engineer can use without Git and without an a
 ## Release checks
 
 - [x] Check all 17 prompts against Member guidance, build 100+ fictional scenarios and a reproducible scoring harness.
-- [ ] Evaluate actual mapping suggestions and review false positives, missed evidence and ambiguity. Aim for ≥95% precision with substantial recall and zero unsupported credits. Publish conditions and limitations with results.
+- [x] Evaluate actual mapping suggestions and review false positives, missed evidence and ambiguity. Aim for ≥95% precision with substantial recall and zero unsupported credits. Publish conditions and limitations with results.
 - [x] Exercise the first note in under three minutes and a returning reflection in under five. Document what was timed and what remains untested.
-- [ ] Keep local context bounded and preserve corrections across daily, weekly and monthly reviews. Verify profile consent, evidence ownership, source status and duplicate handling.
+- [x] Keep local context bounded and preserve corrections across daily, weekly and monthly reviews. Verify profile consent, evidence ownership, source status and duplicate handling.
 - [x] Provide visual progress with traceable gaps, development opportunities and interview follow-ups. Distinguish user confirmation from suggested evidence.
-- [ ] Support Notion and chat-only users with tested transfer paths. Do not require a live workspace to try the product.
-- [ ] Test a fresh checkout, review privacy and accessibility, run regressions and report residual risks. Keep commits local.
+- [x] Support Notion and chat-only users with tested transfer paths. Do not require a live workspace to try the product.
+- [x] Test a fresh checkout, review privacy and accessibility, run regressions and report residual risks. Keep commits local.
+
+## 18 December 2026 · Local release verification
+
+Tested commit 4354f5f in a fresh local Git clone with Python 3.14 on Windows and desktop Chrome. All 37 standard-library tests passed with site packages disabled. Both host skill manifests passed validation. A disposable private home exercised daily and weekly saves, profile recall and the combined monthly brief. The browser test covered mapped Notion CSV through JSON, corrected revisions in a week across New Year, a scoped chat prompt, Markdown review download, partial-record warnings and inert imported markup. The standalone HTML also worked outside the checkout at 320 CSS pixels with keyboard entry, Escape and labelled fields. The initial browser harness redirected the Chrome home and failed to launch. The successful run used Playwright's temporary browser profile and isolated the journal CLI home separately.
+
+The paced browser retest took 29.1 s for a first note and 40.5 s for a returning note, including downloads. The browser uses a separate optional profile and requires an explicit action to include it in each prompt. The CLI brief groups revised decisions with optional notes and preferences in one call. A Windows newline retry bug was fixed. Evidence updates preserve revisions and require explicit confirmation for credit. The latest browser mapping run repeated 80 correct suggestions, 5 misses and 0 false positives on the main set. Additional tests and limitations are in the [benchmark record](benchmark/README.md).
+
+Privacy review covered the tracked file list, ignore examples, local-only browser requests, linked storage paths, profile separation and a targeted scan of 86 historical file versions through 4354f5f. The only match was the intended licence credit. The scan is not a guarantee against disclosure. Files remain unencrypted, including old revisions. Protect downloads, backups and any text shared with an external agent.
+
+### Further validation
+
+Run a blinded external-model evaluation on unseen cases and observe real engineers using their preferred devices before making population-level time or accuracy claims. Live Notion page creation, external chat behaviour, hosted CI and a full accessibility audit were outside the local tests. The Notion connector workflow requires the user's own authorised workspace. No remote publication was attempted.
 
 ## 18 December 2026 · Offline mapping checks
 

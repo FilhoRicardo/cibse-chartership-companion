@@ -1,0 +1,21 @@
+# Development roadmap and evidence log
+
+The target is a private journal an engineer can use without Git and without an account with this project. Keep the application repository and real records out of development.
+
+## Release checks
+
+- [x] Check all 17 prompts against Member guidance, build 100+ fictional scenarios and a reproducible scoring harness.
+- [ ] Evaluate actual mapping suggestions and review false positives, missed evidence and ambiguity. Aim for ≥95% precision with substantial recall and zero unsupported credits. Publish conditions and limitations with results.
+- [ ] Exercise the first note in under three minutes and a returning reflection in under five. Document what was timed and what remains untested.
+- [ ] Keep local context bounded and preserve corrections across daily, weekly and monthly reviews. Verify profile consent, evidence ownership, source status and duplicate handling.
+- [ ] Provide visual progress with traceable gaps, development opportunities and interview follow-ups. Distinguish user confirmation from suggested evidence.
+- [ ] Support Notion and chat-only users with tested transfer paths. Do not require a live workspace to try the product.
+- [ ] Test a fresh checkout, review privacy and accessibility, run regressions and report residual risks. Keep commits local.
+
+## 18 December 2026 · Baseline and mapping review
+
+At c8f1775 the 14 tests passed. Agent guide and prompts totalled 2,020 words. The initial local read benchmark on Windows with Python 3.14 and 365 synthetic daily files yielded medians of 11.50, 11.09, 20.62 and 292.11 ms for one, seven, thirty and 365 days. A thirty-day raw review returned 3,720 words. Compare on the same machine and allow for filesystem variation.
+
+Checked the CIBSE Member PDF pages 1–7 and clarified B3 for existing systems, E1 for regulatory duties and E3 for economic impacts. Updated prompts now take 502 words. Added 85 positive and 35 insufficient-evidence vignettes and scorer tests. The lexical control scored 22 correct suggestions, 31 false positives, 63 misses and 12 unsupported suggestions (41.51% precision, 25.88% recall, 37.5% exact accuracy). Do not use the lexical control for live credit. This is a comparator, not an AI accuracy measurement. [Evaluation procedure](benchmark/README.md).
+
+Review found that the previous range reader enumerates all Markdown files even for yesterday, returns whole overlapping weeks and has no compact handover. Prioritise a bounded read and explicit period handling.

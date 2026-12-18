@@ -26,6 +26,13 @@
 !/.claude/skills/cibse-journal/SKILL.md
 !/tests/
 !/tests/test_journal.py
+!/tests/test_benchmark.py
+!/benchmark/
+!/benchmark/cases.txt
+!/benchmark/score.py
+!/benchmark/performance.py
+!/benchmark/README.md
+!/ROADMAP.md
 !/.github/
 !/.github/workflows/
 !/.github/workflows/tests.yml

@@ -1,0 +1,78 @@
+import re
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+import journal
+
+
+class JournalTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        mock_home = patch.object(Path, "home", return_value=self.home)
+        mock_home.start()
+        self.addCleanup(mock_home.stop)
+        self.day = date(2026, 1, 1)
+
+    def test_repeat_and_correction(self):
+        for text in ["AI-assisted · Gauge check", "Correction — pending", "AI-assisted · Gauge check"]:
+            journal.append(self.day, False, text)
+        note, = journal.review(self.day, self.day)
+        self.assertEqual(note.count("Gauge check"), 1)
+        self.assertIn("Correction — pending", note)
+        self.assertEqual(note.count("# CIBSE Journal"), 1)
+
+    def test_cross_year_week(self):
+        journal.append(self.day, True, "Weekly review")
+        journal.append(date(2025, 12, 31), True, "Earlier detail")
+        journal.append(self.day, False, "Daily note")
+        notes = list(journal.review(self.day, self.day))
+        self.assertEqual(len(notes), 2)
+        self.assertIn("week of 2025-12-29", notes[1])
+        self.assertIn("Earlier detail", notes[1])
+        self.assertEqual(list(journal.review(date(2026, 1, 5), date(2026, 1, 6))), [])
+
+    def test_no_write_on_read(self):
+        self.assertEqual(list(journal.review(self.day, self.day)), [])
+        self.assertFalse(journal.storage().exists())
+
+    def test_git_home(self):
+        (self.home / ".git").mkdir()
+        with self.assertRaises(ValueError):
+            journal.append(self.day, False, "private")
+
+    def test_inside_clone(self):
+        with patch.object(journal, "REPO", self.home.resolve()):
+            with self.assertRaises(ValueError):
+                journal.append(self.day, False, "private")
+
+    def test_empty(self):
+        with self.assertRaises(ValueError):
+            journal.append(self.day, False, "  ")
+
+    def test_invalid_range(self):
+        with self.assertRaises(ValueError):
+            list(journal.review(self.day, date(2025, 1, 1)))
+
+    def test_ignore_unrelated_files(self):
+        journal.storage().mkdir()
+        (journal.storage() / "memory.md").write_text("private", encoding="utf-8")
+        self.assertEqual(list(journal.review(self.day, self.day)), [])
+
+
+class GuideTests(unittest.TestCase):
+    def test_codes(self):
+        text = (journal.REPO / "docs/competences.md").read_text(encoding="utf-8")
+        codes = re.findall(r"^\| ([A-E]\d) \|", text, re.M)
+        self.assertEqual(codes, "A1 A2 B1 B2 B3 C1 C2 C3 C4 D1 D2 D3 E1 E2 E3 E4 E5".split())
+
+    def test_guide_links(self):
+        for folder in ("", "docs", "examples"):
+            for path in (journal.REPO / folder).glob("*.md"):
+                for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
+                    if not link.startswith("https://"):
+                        self.assertTrue((path.parent / link).is_file(), link)

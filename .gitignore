@@ -1,0 +1,21 @@
+# Deny new files by default. Keep all private material outside the clone.
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/CONTRIBUTING.md
+!/journal.py
+!/docs/
+!/docs/competences.md
+!/docs/local.md
+!/docs/notion.md
+!/docs/routine.md
+!/examples/
+!/examples/pump.md
+!/tests/
+!/tests/test_journal.py
+!/.github/
+!/.github/workflows/
+!/.github/workflows/tests.yml

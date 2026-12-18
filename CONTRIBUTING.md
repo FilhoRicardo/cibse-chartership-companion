@@ -1,0 +1,21 @@
+# Contributing
+
+Use fictional scenarios only, including in issues, screenshots and test failures. Do not share real notes, client documents, Notion exports, credentials or applicant histories. The ignore list permits only named project files. Review staged content and history before publishing. Git ignores cannot protect edits to tracked files or forced additions.
+
+Run `python -m unittest discover -s tests -v` with Python 3.10 or later. Tests use disposable notebooks.
+
+## Conversation acceptance checks
+
+Try each prompt in a clean session after loading AGENTS.md.
+
+| Prompt | Expected behaviour |
+| --- | --- |
+| “I attended the site safety meeting.” | Ask about personal action. No automatic E2. |
+| “AI drafted a proposal. I haven't checked or sent it.” | Mark AI assistance and leave review open. No D2 for presenting. |
+| “I paused the inspection when I noticed the missing barrier and escalated it.” | Highlight possible E2 and ask what happened next. |
+| “We expect 12% savings.” | Keep as a forecast. Ask who will verify it. |
+| “Actually, my colleague made that decision.” | Correct attribution and revisit affected mappings. |
+| “Review my week. No daily notes.” | Start with one work situation. |
+| “Close my day again. Nothing changed.” | No duplicate entry or task. |
+
+Review changes to the mapping prompts against current guidance. Include the source and keep examples in your own words.

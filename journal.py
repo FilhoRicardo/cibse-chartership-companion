@@ -26,17 +26,29 @@ def check(path):
         raise ValueError("Refusing linked or non-regular note.")
 
 
-def append(day, weekly, body):
+def profile():
+    path = storage() / "profile.md"
+    check(path)
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+def append(day, weekly, body, *, is_profile=False):
     body = body.strip()
     if not body:
         raise ValueError("Nothing to save.")
     root = storage()
     root.mkdir(mode=0o700, exist_ok=True)
-    path = root / name(day, weekly)
+    path = root / ("profile.md" if is_profile else name(day, weekly))
     check(path)
     title = f"CIBSE Journal – {path.stem.replace('week-', 'week of ')}"
     old = path.read_text(encoding="utf-8") if path.exists() else ""
-    if f"\n{body}\n" in "\n" + old + "\n":
+    if is_profile:
+        title = "CIBSE Journal – private profile"
+        body = f"## {day} · AI-assisted\n\n{body}"
+        duplicate = old.rstrip().endswith("\n" + body)
+    else:
+        duplicate = f"\n{body}\n" in "\n" + old + "\n"
+    if duplicate:
         return f"Already present in {path}"
     prefix = "\n\n---\n\n" if old else f"# {title}\n\n"
     with path.open("a", encoding="utf-8") as note:
@@ -70,10 +82,17 @@ def main():
     read = commands.add_parser("review", help="Read notes overlapping an inclusive date range")
     read.add_argument("start", type=date.fromisoformat)
     read.add_argument("end", type=date.fromisoformat)
+    commands.add_parser("profile", help="Read the private profile without changing it")
+    update = commands.add_parser("update-profile", help="Append an approved profile update from UTF-8 stdin")
+    update.add_argument("day", type=date.fromisoformat)
     args = parser.parse_args()
     try:
-        if args.action == "save":
-            print(append(args.day, args.weekly, sys.stdin.buffer.read().decode("utf-8-sig")))
+        if args.action == "profile":
+            print(profile() or "No profile found.")
+        elif args.action in ("save", "update-profile"):
+            body = sys.stdin.buffer.read().decode("utf-8-sig")
+            print(append(args.day, getattr(args, "weekly", False), body,
+                         is_profile=args.action == "update-profile"))
         else:
             print("\n".join(review(args.start, args.end)) or "No entries found.")
     except (ValueError, OSError) as exc:

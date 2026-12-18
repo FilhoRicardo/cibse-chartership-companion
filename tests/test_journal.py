@@ -63,8 +63,48 @@ class JournalTests(unittest.TestCase):
         (journal.storage() / "memory.md").write_text("private", encoding="utf-8")
         self.assertEqual(list(journal.review(self.day, self.day)), [])
 
+    def test_profile_is_independent(self):
+        self.assertEqual(journal.profile(), "")
+        self.assertFalse(journal.storage().exists())
+        journal.append(self.day, False, "Tested gauge")
+        self.assertEqual(journal.profile(), "")
+        journal.append(self.day, False, "Weekly reviews", is_profile=True)
+        notes, = journal.review(self.day, self.day)
+        self.assertNotIn("Weekly reviews", notes)
+        self.assertNotIn("Tested gauge", journal.profile())
+
+    def test_profile_corrections_and_retries(self):
+        for value in ["Daily", "Weekly", "Weekly", "Daily"]:
+            journal.append(self.day, False, value, is_profile=True)
+        history = journal.profile()
+        self.assertEqual(history.count("Daily"), 2)
+        self.assertEqual(history.count("Weekly"), 1)
+        self.assertTrue(history.strip().endswith("Daily"))
+        self.assertEqual(history.count("2026-01-01 · AI-assisted"), 3)
+
+    def test_profile_refuses_linked_files(self):
+        journal.storage().mkdir()
+        target = self.home / "other.md"
+        target.write_text("unchanged", encoding="utf-8")
+        (journal.storage() / "profile.md").hardlink_to(target)
+        with self.assertRaises(ValueError):
+            journal.profile()
+        with self.assertRaises(ValueError):
+            journal.append(self.day, False, "Weekly", is_profile=True)
+        self.assertEqual(target.read_text(encoding="utf-8"), "unchanged")
+
 
 class GuideTests(unittest.TestCase):
+    def test_skill_entrypoints(self):
+        for host in (".claude", ".agents"):
+            path = journal.REPO / host / "skills/cibse-journal/SKILL.md"
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("name: cibse-journal", text)
+            targets = {(path.parent / link).resolve()
+                       for link in re.findall(r"\]\(([^)]+)\)", text)}
+            self.assertEqual(targets, {journal.REPO / "AGENTS.md",
+                                       journal.REPO / "docs/competences.md"})
+
     def test_codes(self):
         text = (journal.REPO / "docs/competences.md").read_text(encoding="utf-8")
         codes = re.findall(r"^\| ([A-E]\d) \|", text, re.M)

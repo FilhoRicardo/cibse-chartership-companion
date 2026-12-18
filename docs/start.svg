@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="750" viewBox="0 0 900 750" role="img" aria-labelledby="title description">
+  <title id="title">CIBSE Journal — your first check-in</title>
+  <desc id="description">Attach the two guides in chat or open the repository in a file-aware agent. Ask for a check-in. Describe one decision, review the suggested competences and keep the note privately. Repeat daily or weekly.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#08786c"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#142e45}
+      .label{font-size:14px;font-weight:700;letter-spacing:1.6px;fill:#096c62}
+      .head{font-size:22px;font-weight:700}
+      .body{font-size:18px;fill:#354e62}
+      .line{stroke:#08786c;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+      .card{fill:white;stroke:#c9d9df;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="900" height="750" rx="20" fill="#f3f7f8"/>
+  <text x="40" y="46" class="label">CIBSE JOURNAL   /   FIRST CHECK-IN</text>
+  <text x="40" y="88" font-size="32" font-weight="700">Start with the AI tool you already use</text>
+  <g text-anchor="middle">
+    <rect class="card" x="40" y="116" width="388" height="114" rx="14"/>
+    <text class="head" x="234" y="152">Open a chat</text>
+    <text class="body" x="234" y="184">Attach AGENTS.md and</text>
+    <text class="body" x="234" y="207">competences.md together.</text>
+    <rect class="card" x="472" y="116" width="388" height="114" rx="14"/>
+    <text class="head" x="666" y="152">Open a project folder</text>
+    <text class="body" x="666" y="184">Clone or unzip the repo, then</text>
+    <text class="body" x="666" y="207">open that folder in your agent.</text>
+    <text class="label" x="450" y="178">OR</text>
+    <path d="M234 230V253H666V230" fill="none" stroke="#08786c" stroke-width="2.5"/>
+    <path class="line" d="M450 253V279"/>
+    <rect x="104" y="281" width="692" height="80" rx="14" fill="#142e45"/>
+    <text x="450" y="310" class="label" style="fill:#8ee4ce">ASK YOUR AGENT</text>
+    <text x="450" y="340" class="head" style="fill:white">“Read AGENTS.md and start my first check-in.”</text>
+    <path class="line" d="M450 361V389"/>
+    <rect class="card" x="104" y="391" width="692" height="90" rx="14"/>
+    <text class="head" x="450" y="427">Talk through one decision</text>
+    <text class="body" x="450" y="458">What did you do, why did you choose it, and what happened?</text>
+    <path class="line" d="M450 481V509"/>
+    <rect class="card" x="104" y="511" width="692" height="104" rx="14"/>
+    <text class="head" x="450" y="546">Review the suggested competences</text>
+    <text class="body" x="450" y="575">Correct the draft and flag any missing evidence.</text>
+    <text class="body" x="450" y="598">Keep the note privately in Markdown, Notion or your own journal.</text>
+    <path class="line" d="M450 615V643"/>
+    <rect x="104" y="645" width="692" height="78" rx="14" fill="#d9f3eb"/>
+    <text class="label" x="450" y="674">NEXT TIME   /   BRING YOUR LAST NOTE</text>
+    <text class="head" x="450" y="704">“Close my day” or “Review my week”</text>
+    <path class="line" d="M796 684H831Q849 684 849 666V454Q849 436 831 436H798"/>
+  </g>
+</svg>

@@ -2,6 +2,12 @@
 
 Use Python 3.10+ from the project root. Notes are plain UTF-8 files in the user's home folder under `.cibse-journal`. Check home folder sharing, sync and access permissions before use. This helper provides no encryption or automatic backup.
 
+## Remember approved preferences
+
+Only when the user has opted into a local profile, run `python -X utf8 journal.py profile`. A first read creates nothing. After showing and receiving approval for the profile or changes, pass the agreed Markdown by UTF-8 standard input to `python -X utf8 journal.py update-profile 2026-03-10` with the actual local date. Use the same input methods shown below. The helper adds the date and AI-assisted label. Read back to verify.
+
+Updates append to `~/.cibse-journal/profile.md`. Apply each field's last explicit update in file order. A correction leaves earlier text on disk. To erase information, edit or remove the private file and address any backup copies. Daily and weekly reviews exclude this file.
+
 ## Read before writing
 
 ```sh

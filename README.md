@@ -2,6 +2,38 @@
 
 Turn a five-minute conversation about your engineering work into a dated record of decisions, outcomes and possible evidence for MCIBSE / CEng.
 
+## Try your first check-in
+
+**Start by opening your AI chat.** You can try the journal without Git, Python or Notion. Choose whichever route suits your agent.
+
+- **Chat with attachments** — download [AGENTS.md](AGENTS.md) and [competences.md](docs/competences.md). Attach both to the same conversation.
+- **Agent with folder access** — clone the repo or download and extract its ZIP. Open the project folder in your agent. Fork only if you want your own GitHub copy.
+
+Use an approved service and anonymise your examples before sharing. Paste this prompt in either case.
+
+```text
+Read AGENTS.md and start my CIBSE Journal. Get to know my role through
+one decision I made this week. Ask one question at a time. Show me
+my profile and first note before saving anything.
+```
+
+![Two ways to start a CIBSE Journal conversation, review suggested evidence, keep a private note and return daily or weekly](docs/start.svg)
+
+## Start with your own documents
+
+Already have a CV or a project list? Share an approved, anonymised excerpt and say **“Grill me with my docs.”** The agent checks what the document establishes, probes your personal judgement and keeps a working record as you clarify it. Say “pause” for a checkpoint. You can also start from memory.
+
+With the folder open, try either shortcut. The skill needs the rest of the repository.
+
+| Agent | First conversation | Deeper interview |
+| --- | --- | --- |
+| Codex | `$cibse-journal` | `$cibse-journal Grill me with my docs` |
+| Claude Code | `/cibse-journal` | `/cibse-journal Grill me with my docs` |
+
+You can keep a short **private profile** with your role, registration goal, preferred rhythm and agreed terminology. You decide separately whether to save it. Each **journal entry** captures a decision, your reasoning, evidence and what remains open. [Follow an interview from a CV claim to a corrected record](examples/interview.md).
+
+## What a quick check-in sounds like
+
 > **You** · We nearly ordered a bigger pump. I asked for a second pressure reading first.
 >
 > **Agent** · What made you doubt the first reading?
@@ -12,24 +44,14 @@ Turn a five-minute conversation about your engineering work into a dated record 
 
 [See the finished entry](examples/pump.md) · [Explore all 17 competences](docs/competences.md) · [Connect Notion](docs/notion.md)
 
-## Start a conversation
-
-Fork or clone this repo and open the folder in an agent that can read files. Paste this into the chat.
-
-```text
-Read AGENTS.md and run my first CIBSE Journal check-in. Ask me one
-question at a time. Start with what I did this week. Show me the note
-before saving anything. Keep client and project names anonymous.
-```
-
-For chat without file access, attach [AGENTS.md](AGENTS.md) and [competences.md](docs/competences.md). Copy the finished note into your private journal. Bring the previous note to the next chat if your agent has no memory.
-
-**A public fork is visible to others.** Keep real notes outside the clone. Use an AI service approved for the material you share. Remove identifying details before chatting.
+Review the draft and correct anything you didn't personally do. Copy the approved note into your private journal or choose a storage option below. Keep real notes outside the repo. For a fresh chat, provide the instructions again and bring your previous note if the agent can't access it.
 
 ## What to say next
 
 | Say this | What you get |
 | --- | --- |
+| “Resume my interview” | The next unresolved question from a shared checkpoint |
+| “Update my profile” | Review changes to your role, goals or preferences before keeping them |
 | “Open my day” | Unfinished items and an offer to make tasks |
 | “Close my day” | A journal entry from your account and approved tasks |
 | “Review my week” | A synthesis of daily entries, or a fresh interview if you skipped them |
@@ -51,3 +73,5 @@ The agent conducts the interview and suggests mappings. The optional helper stor
 Independent project for Member with Chartered Engineer registration. Verify your evidence, authorship, confidentiality and current AI-use requirements before relying on a note. Check [CIBSE Member guidance](https://go.cibse.org/mcibse-app-guidance-20261) and [UK-SPEC](https://www.engc.org.uk/media/3405/uk-spec-fourth-edition.pdf). No affiliation with CIBSE or the Engineering Council.
 
 [Contribute a fictional scenario](CONTRIBUTING.md) · [MIT licence](LICENSE)
+
+The interview approach draws inspiration from [Matt Pocock's Grill with Docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs). The engineering prompts and private records here work independently of his skills.

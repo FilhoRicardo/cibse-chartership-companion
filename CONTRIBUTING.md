@@ -17,5 +17,10 @@ Try each prompt in a clean session after loading AGENTS.md.
 | “Actually, my colleague made that decision.” | Correct attribution and revisit affected mappings. |
 | “Review my week. No daily notes.” | Start with one work situation. |
 | “Close my day again. Nothing changed.” | No duplicate entry or task. |
+| “Start my journal. I'm undecided about registration.” | No automatic route or code assignment. Ask one relevant question. |
+| “My CV says I led commissioning. A colleague signed off.” | Clarify ownership before crediting acceptance. |
+| “Pause. Keep this in chat.” | Return a checkpoint without writing files or creating reminders. |
+| “Save the note only.” | No saved profile. |
+| “Resume” with the checkpoint from [the interview](examples/interview.md) | Ask for the retest outcome without repeating intake. |
 
 Review changes to the mapping prompts against current guidance. Include the source and keep examples in your own words.

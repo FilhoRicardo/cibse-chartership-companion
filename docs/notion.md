@@ -2,6 +2,10 @@
 
 This is a recipe for an agent with a Notion connector. No integration token belongs in the repo. For a first run ask the agent to inspect only the Notes and Tasks sources you nominate and propose a mapping before changing anything. Check page sharing and inherited access first.
 
+## Optional private profile
+
+With explicit consent, agree on one private page named **CIBSE Journal – Profile** outside the dated Notes view. Check its parent and sharing before writing. Reuse an existing page by its approved ID. If ambiguous, ask which to use. Append only approved dated changes and verify by reading back. Apply the latest explicit correction per field. Never copy a CV or raw project documents into the profile. If the page is unavailable, return a copyable profile in chat.
+
 ## Reuse your Notes database
 
 One entry represents one local day or one Monday-based week. Map existing fields by meaning. Create missing properties only with permission.

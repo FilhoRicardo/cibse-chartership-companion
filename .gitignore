@@ -12,6 +12,7 @@
 !/docs/evidence.md
 !/tests/test_evidence.py
 !/tests/browser_check.py
+!/tests/checkin.py
 !/docs/
 !/docs/start.svg
 !/docs/competences.md

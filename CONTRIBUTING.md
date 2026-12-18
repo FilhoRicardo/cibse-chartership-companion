@@ -6,6 +6,8 @@ Run `python -m unittest discover -s tests -v` with Python 3.10 or later. Tests u
 
 ## Conversation acceptance checks
 
+Run `python tests/checkin.py` for the one-file workflow in Chrome. Add `--paced` to simulate 300 ms between characters (40 words per minute assuming five characters per word). The timing includes opening the local file and downloading the journal. It excludes finding the repo, thinking time and optional external AI conversations. It is a synthetic feasibility check, not a usability study.
+
 For the optional browser smoke test, run `python tests/browser_check.py` with Python Playwright and Google Chrome installed. This checks desktop and narrow layouts, local-only requests, fictional CSV conversion, corrections, invalid files and removal of withdrawn records. The viewer itself requires only a modern browser.
 
 Try each prompt in a clean session after loading AGENTS.md.

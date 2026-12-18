@@ -2,13 +2,21 @@
 
 Download [progress.html](../progress.html), open it in a browser and select **Try fictional data**. Pick a month, then a code. Read the underlying decision and practise answering the question aloud. Clear the view when finished. No sign-in, installation or internet connection is needed to view a saved file.
 
+## Add a decision directly in your browser
+
+Choose **Start a check-in** for a new journal or **Open evidence file** to continue an existing one. For each new decision record your personal action and the date. Optional details include your reason, source and an open item. **Add to journal** updates the tab. **Ask AI coach** prepares an editable prompt for one decision. Only paste it into an approved service after checking for identifying details. This is a manual exchange. The offline page has no model or external requests.
+
+Use **Edit decision** when you clarify an existing record. Changes require fresh confirmation to keep a confirmed status. **Withdraw decision** removes it from the current view and totals. All prior revisions stay in the history. **Download history** saves the whole journal across all months, including withdrawn decisions. Check the download before closing, especially on mobile. **Download note** exports only the selected entry for reading. A downloaded note cannot restore the journal.
+
+If you also use the Python helper, avoid editing two copies concurrently. The browser does not automatically update the helper's private file. Check for recent changes and preserve a private backup before replacing a file. To erase sensitive text, remove it from every revision and backup, including earlier downloads.
+
 ## Use your own notes with a chat agent
 
 Attach this guide along with the journal instructions and prompts. Provide only approved, anonymised notes and any previous evidence file. Ask the agent:
 
 > Review this month's journal. Group retellings of one decision together. Show me what I personally did and what remains uncertain. Ask before marking anything confirmed. Prepare a complete evidence.json file using the format in this guide. Keep my previous history intact. Give me a private copy to download.
 
-Open that file with **Open evidence file**. If your agent only returns text, save the JSON array without the code fences as UTF-8 plain text named evidence.json. Keep it outside shared folders, public repositories and unapproved sync services. The viewer reads the selected file in memory. It never writes changes back. On shared machines avoid leaving files in Downloads. The file includes old revisions, including withdrawals.
+Open that file with **Open evidence file**. If your agent only returns text, save the JSON array without the code fences as UTF-8 plain text named evidence.json. Keep it outside shared folders, public repositories and unapproved sync services. The viewer reads the selected file in memory. It never writes changes back automatically. On shared machines avoid leaving files in Downloads. The file includes old revisions, including withdrawals.
 
 ## Rules for agents
 

@@ -4,7 +4,15 @@ Turn a five-minute conversation about your engineering work into a dated record 
 
 ## Try your first check-in
 
-**Start by opening your AI chat.** You can try the journal without Git, Python or Notion. Choose whichever route suits your agent.
+**Download [progress.html](progress.html) and open it in a browser.** On GitHub, use the download button on the file page. This one file works offline without Git, Python, an account or a connection to an AI service.
+
+1. Choose **Start a check-in**. Describe one thing you personally did. Give a reason if you know it. You can leave the codes blank.
+2. Select **Add to journal**. For a follow-up interview, choose **Ask AI coach** on the decision. Review the text and paste it into your approved chat. Only that decision goes into the prompt. Return to **Edit decision** to record any changes.
+3. Use **Download history** and check the file saved to a private location. Nothing is stored automatically. Next time choose **Open evidence file** and pick the latest copy. Use **Download note** for a single Markdown entry.
+
+## Prefer starting in chat?
+
+Choose whichever route suits your agent.
 
 - **Chat with attachments** — download [AGENTS.md](AGENTS.md) and [competences.md](docs/competences.md). Attach both to the same conversation.
 - **Agent with folder access** — clone the repo or download and extract its ZIP. Open the project folder in your agent. Fork only if you want your own GitHub copy.
@@ -64,7 +72,7 @@ Choose daily, weekly or a mix. A day without competence evidence is still worth 
 
 ## Explore a month in your browser
 
-Download [progress.html](progress.html), open it and choose **Try fictional data**. Pick a competence to see the engineering decisions behind it. The viewer works offline. You can [bring your own evidence](docs/evidence.md) from chat, Markdown or [Notion](docs/notion.md). Suggested mappings stay separate from the ones you confirm.
+Choose **Try fictional data** in [progress.html](progress.html). Pick a competence to see the engineering decisions behind it. Select **Clear** to leave the demo. You can [bring your own evidence](docs/evidence.md) from chat, Markdown or [Notion](docs/notion.md). Suggested mappings stay separate from the ones you confirm.
 
 ## Where notes live
 

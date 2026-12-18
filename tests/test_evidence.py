@@ -119,6 +119,16 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(ev.write(records), 1)
         self.assertEqual(ev.read()[0]["status"], "suggested")
 
+    def test_browser_prompt_matches_current_guide(self):
+        guide = (journal.REPO / "docs/competences.md").read_text(encoding="utf-8")
+        page = (journal.REPO / "progress.html").read_text(encoding="utf-8")
+        prompts = json.loads(page.split("const codeGuide=")[1].split(";\n")[0])
+        self.assertEqual(len(prompts.splitlines()), len(ev.CODES))
+        for code in ev.CODES:
+            question, = [line.split("|")[2].strip() for line in guide.splitlines()
+                         if line.startswith(f"| {code} |")]
+            self.assertIn(f"{code} {question}", prompts.splitlines())
+
     def test_reject_broken_csv_history(self):
         data = io.StringIO()
         writer = csv.DictWriter(data, fieldnames=ev.FIELDS)

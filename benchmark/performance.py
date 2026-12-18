@@ -38,6 +38,8 @@ def run():
         for span in (1, 7, 30, 365):
             last = start + timedelta(days=span - 1)
             measure(f"{span} days", lambda: "\n".join(journal.review(start, last)))
+            if span == 30:
+                measure("30-day handover", lambda: journal.handover(start, last))
     for path in ("AGENTS.md", "docs/competences.md"):
         print(path, len((ROOT / path).read_text(encoding="utf-8").split()), "words")
 

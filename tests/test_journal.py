@@ -54,6 +54,30 @@ class JournalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             journal.append(self.day, False, "  ")
 
+    def test_short_review_avoids_directory_scan(self):
+        journal.append(self.day, True, "Weekly only")
+        with patch.object(Path, "glob", side_effect=AssertionError):
+            self.assertEqual(list(journal.review(self.day, self.day, False)), [])
+            self.assertEqual(len(list(journal.review(self.day, self.day))), 1)
+
+    def test_handover_scopes_and_updates(self):
+        journal.append(self.day, False, "## What I did\nPrivate detail\n## Open for next time\nCheck retest")
+        journal.append(self.day, False, "Correction — vendor retested\n## Open for next time\nClosed")
+        journal.append(self.day, False, "## Open for next time\nHidden", is_profile=True)
+        output = journal.handover(self.day, self.day)
+        self.assertIn("Check retest", output)
+        self.assertIn("vendor retested", output)
+        self.assertIn("Closed", output)
+        self.assertNotIn("Private detail", output)
+        self.assertNotIn("Hidden", output)
+        self.assertIn("Partial", journal.handover(self.day, self.day, 5))
+
+    def test_boundary_dates(self):
+        for day in (date.min, date.max):
+            journal.append(day, True, "test")
+            self.assertEqual(len(list(journal.review(day, day))), 1)
+        self.assertEqual(len(list(journal.review(date.min, date.max))), 2)
+
     def test_invalid_range(self):
         with self.assertRaises(ValueError):
             list(journal.review(self.day, date(2025, 1, 1)))

@@ -10,11 +10,13 @@ Updates append to `~/.cibse-journal/profile.md`. Apply each field's last explici
 
 ## Read before writing
 
+For “open my day” or a quick return, start with `python -X utf8 journal.py handover 2026-03-09 2026-03-15` using the relevant local dates. It reads up to 40 recent files, returning up to 4,000 characters of open sections and labelled corrections plus file names and truncation notices. Reconcile resolutions and check source notes before carrying anything forward. This is a digest, not a task status database. Use `## Open for next time` and start standalone corrections with “Correction”. Weekly files may span the requested boundary.
+
 ```sh
 python -X utf8 journal.py review 2026-03-09 2026-03-15
 ```
 
-The inclusive range includes weekly notes that overlap it. Read dates inside weekly notes before attributing facts to a specific day. For “open my day”, start with the previous week through today, then check earlier entries if needed.
+The inclusive range includes weekly notes that overlap it. Read dates inside weekly notes before attributing facts to a specific day. Add `--daily-only` for a strict daily read. For “open my day”, start with the previous week through today, then check earlier entries if needed.
 
 ## Save an approved note
 

@@ -1,5 +1,6 @@
 """Store approved Markdown outside the clone. All dates are local calendar dates."""
 import argparse
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -56,21 +57,75 @@ def append(day, weekly, body, *, is_profile=False):
     return f"Saved {path}"
 
 
-def review(start, end):
+def paths(start, end, weekly=True):
     if end < start:
         raise ValueError("End precedes start.")
     root = storage()
+    span = (end - start).days
+    if span < 32:
+        days = [start + timedelta(days=i) for i in range(span + 1)]
+        names = {name(day) for day in days}
+        if weekly:
+            names.update(name(day, True) for day in days)
+        for filename in sorted(names):
+            path = root / filename
+            if path.exists():
+                yield path
+        return
     for path in sorted(root.glob("*.md")):
-        weekly = path.stem.startswith("week-")
+        is_week = path.stem.startswith("week-")
+        if is_week and not weekly:
+            continue
         try:
             day = date.fromisoformat(path.stem.removeprefix("week-"))
         except ValueError:
             continue
-        if path.name != name(day, weekly):
+        if path.name != name(day, is_week):
             continue
-        if day <= end and day + timedelta(days=6 if weekly else 0) >= start:
-            check(path)
-            yield path.read_text(encoding="utf-8")
+        if day <= end and (start - day).days <= (6 if is_week else 0):
+            yield path
+
+
+def review(start, end, weekly=True):
+    for path in paths(start, end, weekly):
+        check(path)
+        yield path.read_text(encoding="utf-8")
+
+
+def handover(start, end, limit=4000):
+    """Extract recent open sections. Retain dates, corrections and source names."""
+    def latest(path):
+        if path.name.startswith("week-"):
+            return date.fromisoformat(path.stem[5:]).toordinal() + 6
+        return date.fromisoformat(path.stem).toordinal()
+
+    entries = []
+    skipped = False
+    files = sorted(paths(start, end), key=latest, reverse=True)
+    if len(files) > 40:
+        skipped = True
+    for path in files[:40]:
+        check(path)
+        text = path.read_text(encoding="utf-8")
+        lines = []
+        collecting = False
+        for line in text.splitlines():
+            if re.match(r"^#{1,6}\s|^---\s*$", line):
+                collecting = bool(re.fullmatch(r"#+\s+Open for next time\s*", line, re.I))
+            elif line.strip() and (collecting or re.match(r"^[-* ]*Correction\b", line, re.I)):
+                lines.append(line)
+        if not lines:
+            continue
+        block = path.name + "\n" + "\n".join(lines)
+        if len(block) > limit:
+            skipped = True
+            entries.append(f"{path.name} — read full note for remaining items")
+            break
+        entries.append(block)
+        limit -= len(block) + 2
+    if skipped:
+        entries.append("Partial handover. Review original notes for omitted items.")
+    return "\n\n".join(entries) or "No open sections found in this period."
 
 
 def main():
@@ -82,6 +137,10 @@ def main():
     read = commands.add_parser("review", help="Read notes overlapping an inclusive date range")
     read.add_argument("start", type=date.fromisoformat)
     read.add_argument("end", type=date.fromisoformat)
+    read.add_argument("--daily-only", action="store_true", help="Exclude overlapping weekly notes")
+    resume = commands.add_parser("handover", help="Recent open sections and corrections only")
+    resume.add_argument("start", type=date.fromisoformat)
+    resume.add_argument("end", type=date.fromisoformat)
     commands.add_parser("profile", help="Read the private profile without changing it")
     update = commands.add_parser("update-profile", help="Append an approved profile update from UTF-8 stdin")
     update.add_argument("day", type=date.fromisoformat)
@@ -93,8 +152,10 @@ def main():
             body = sys.stdin.buffer.read().decode("utf-8-sig")
             print(append(args.day, getattr(args, "weekly", False), body,
                          is_profile=args.action == "update-profile"))
+        elif args.action == "handover":
+            print(handover(args.start, args.end))
         else:
-            print("\n".join(review(args.start, args.end)) or "No entries found.")
+            print("\n".join(review(args.start, args.end, not args.daily_only)) or "No entries found.")
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
 

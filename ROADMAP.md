@@ -19,3 +19,7 @@ At c8f1775 the 14 tests passed. Agent guide and prompts totalled 2,020 words. Th
 Checked the CIBSE Member PDF pages 1–7 and clarified B3 for existing systems, E1 for regulatory duties and E3 for economic impacts. Updated prompts now take 502 words. Added 85 positive and 35 insufficient-evidence vignettes and scorer tests. The lexical control scored 22 correct suggestions, 31 false positives, 63 misses and 12 unsupported suggestions (41.51% precision, 25.88% recall, 37.5% exact accuracy). Do not use the lexical control for live credit. This is a comparator, not an AI accuracy measurement. [Evaluation procedure](benchmark/README.md).
 
 Review found that the previous range reader enumerates all Markdown files even for yesterday, returns whole overlapping weeks and has no compact handover. Prioritise a bounded read and explicit period handling.
+
+## 18 December 2026 · Short reads and handover
+
+The short reader now probes only dated files for periods up to 32 days. A repeat of the synthetic benchmark measured 0.99, 3.78, 16.11 and 420.79 ms respectively. The 30-day open-item digest used 90 words versus 3,720 for a full review. Its savings depend on note content and it must not replace a full evidence review. A full-year timing increase prompted a separate alternating comparison of the old and new implementations over the same files (eight runs each, medians 73.73 vs 72.87 ms). Treat timings as environment dependent. 21 tests passed. Open-item extraction still relies on heading conventions and requires reconciliation by the agent.

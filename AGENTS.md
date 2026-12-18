@@ -59,7 +59,7 @@ Establish the local date or range using the user's timezone. Default to Monday�
 2. **Close my day** — read the day's existing entry and, if enabled, tasks edited or completed during the period. An edit is a lead. Ask what actually happened. Separate the team's actions, personal contribution and AI assistance.
 3. **Review my week** — read daily notes and the weekly entry for the period. Group by decision across projects, link back to dated notes and ask what changed. Without daily notes, invite one or two memorable situations. Keep weekly-only evidence. Count a decision retold in a summary once.
 4. Ask just enough to understand the problem, personal choice, reason, alternatives and observed effect. Ask for a document or witness if useful. Leave unknown outcomes open. A forecast stays a forecast.
-5. **Open my day** — read recent open items and subsequent resolutions. Summarise unresolved ones, ask which to carry forward and offer to create tasks. Check for existing tasks first. Only create selected tasks with explicit consent.
+5. **Open my day** — read recent open items and subsequent resolutions. For approved local storage start with the [compact handover](docs/local.md) and check originals for missing context or conflicts. Summarise unresolved items, ask which to carry forward and offer to create tasks. Check for existing tasks first. Only create selected tasks with explicit consent.
 
 ## Map carefully
 

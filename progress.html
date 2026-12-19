@@ -2,7 +2,7 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CIBSE Journal · Check in and review</title>
+<title>Fieldnote · CIBSE Journal</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142f36;font:16px/1.5 system-ui,sans-serif}
 main{max-width:1180px;margin:auto;padding:28px 30px}
@@ -63,9 +63,23 @@ dialog textarea:focus-visible,summary:focus-visible{outline:3px solid #2783ba;ou
 @media(max-width:850px){.layout{grid-template-columns:1fr}main{padding:18px}}
 @media(max-width:560px){.stats{gap:6px}.stat{padding:10px}.stat b{font-size:25px}.stat span{font-size:12px}.panel{padding:14px}.group{grid-template-columns:repeat(5,1fr);gap:6px}.group strong{grid-column:1/-1}.tools{gap:8px}button{font-size:14px}}
 @media print{.tools,#open,.primary{display:none}.layout{display:block}.panel{margin-top:12px}article{break-inside:avoid}}
+body{background:#f8f6ec;color:#103c36;font-family:Arial,Helvetica,sans-serif}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-1.35px}
+.brand small{font-size:11px;font-weight:600;letter-spacing:1px;font-family:Consolas,monospace;text-transform:uppercase}
+.primary,.confirmed,.legend span:first-child:before{background:#103c36}
+#welcome{background:#103c36}
+#welcome button{background:#d8f48c;color:#103c36}
+h1,#welcome h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.04em}
+#welcome h2{font-size:clamp(32px,4vw,48px)}
+#welcome p{font-size:17px}
+.panel,.stat,button,select{background-color:#fffef8}
+button.primary,button.confirmed{background:#103c36}
+button.suggested{background:#ffe5ac}
+button.none{background:#eff3f3}
+#status{background:#e5e9d8}
 </style>
 <main>
-<header><div class="brand">CIBSE <span>Journal</span></div>
+<header><div class="brand"><svg width="32" height="35" viewBox="0 0 40 42" aria-hidden="true"><path fill="#103c36" d="M1 7 19 14V40L1 32ZM21 14 39 7V16L21 23ZM21 26 35 20V28L21 34Z"/><path fill="#d85328" d="M5 4 15 0 32 7 21 11Z"/></svg>Fieldnote <small>CIBSE Journal</small></div>
 <div class="tools"><button id="sample">Try fictional data</button><button id="profileButton">My profile</button><button id="clear">Clear</button>
 <button id="open">Open evidence file</button><input id="file" type="file" accept=".json,application/json" hidden>
 <button id="download" hidden>Download history</button>
@@ -602,5 +616,17 @@ byId('copy').onclick=async()=>{
 window.addEventListener('beforeunload',event=>{
  if(dirty||byId('editor').open){event.preventDefault();event.returnValue=true;}
 });
-render();
+const maya=[
+ ['01-14','B2','I compared the identical 21.4°C readings against independent loggers.','The rooms had different occupancy.','The loggers differed by 4.6°C. The contractor corrected a duplicate address.','Logger export and trend sheet'],
+ ['02-11','B3','I reviewed my colleague’s retest against the agreed ±0.5°C tolerance.','I needed to establish whether the correction held.','Both rooms were within tolerance for the five occupied days reviewed.','Signed retest and my comparison'],
+ ['03-09','B1','I interviewed the caretaker and defined a separate occupancy schedule.','Evening classes were missing from the brief.','I agreed acceptance criteria with the school.','Revised operating brief'],
+ ['04-16','D2','I presented two timetable options to the board.','A governor challenged the cost.','I used the bookings calendar to justify zone control.','Options paper and minutes'],
+ ['05-20','C4','I introduced a duplicate-address check and audited two handovers.','I wanted to prevent a recurrence.','We caught one repeated address before the demonstration.','Checklist revisions and audit log'],
+ ['06-18','E4','I completed a controls diagnostics workshop and logged it.','I wanted to distinguish a shared address from a calibration error.','I added a practical test to my learning plan.','CPD reflection']
+].map(([day,code,action,reason,outcome,source])=>({id:'alder-'+day,revision:1,date:'2026-'+day,project:'Alder School',action,reason,outcome,source,codes:[code],status:'suggested',next:''}));
+if(location.hash==='#maya'){
+ load(maya,'Fictional example · Maya Patel at Alder School · Read only. Choose Clear to start your own journal.',true);
+ byId('sample').hidden=true;
+ byId('clear').addEventListener('click',()=>{byId('sample').hidden=false;location.hash='';},{once:true});
+}else render();
 </script></html>

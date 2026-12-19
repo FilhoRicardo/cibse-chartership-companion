@@ -1,4 +1,12 @@
-# CIBSE Journal
+# Fieldnote · CIBSE Journal
+
+*One decision closer to chartership.*
+
+![Fieldnote demo showing two classrooms with identical temperature readings](docs/fieldnote.png)
+
+[**Open the interactive story**](index.html) · [**Start your journal**](progress.html) · [Design and demo guide](docs/identity.md)
+
+Try Maya’s investigation at Alder School. Compare two temperature sources, choose your questions and follow the evidence from January to June. The scripted story uses fictional records. Download and open `index.html` in your browser to try it offline. Keep `progress.html` beside it to open the working journal. If you have the full project folder, you can also open the Notion guide.
 
 Turn a five-minute conversation about your engineering work into a dated record of decisions, outcomes and possible evidence for MCIBSE / CEng.
 

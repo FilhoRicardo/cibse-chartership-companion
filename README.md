@@ -10,7 +10,21 @@ Try Maya’s investigation at Alder School. Compare two temperature sources, cho
 
 Turn a five-minute conversation about your engineering work into a dated record of decisions, outcomes and possible evidence for MCIBSE / CEng.
 
-## Try your first check-in
+## Use the companion as a plugin
+
+Say **“Let's start my chartership journey.”** The plugin guides you through [connecting Notion](docs/connect.md), choosing a private [workspace](docs/workspace.md), exploring your CIBSE goal and recording a first decision. For a preview without Notion, ask for a fictional demo.
+
+See the [installation guide and eight example conversations](docs/plugin.md). Start with `/cibse:start` in Claude Code or ask the companion to explore your CV, record a decision, cross-check evidence, plan development, critique a report or run a mock interview.
+
+Run `python build_plugin.py` to build `cibse-claude.zip`, `cibse-codex.zip` (includes a local marketplace) and `cibse-plugin.zip` (portable). Each contains the same eight skills and public reference material. Use the archive for your host.
+
+The assistant uses your existing connector on request. There is no background sync. Save the private diary link for future chats. A confirmed code records your judgement. Evidence verification is tracked separately inside each entry.
+
+## Separate offline tools and attachment exercises
+
+The remaining instructions cover the standalone project. Offline files and attachment exercises do not create or sync a plugin journey.
+
+### Try your first check-in
 
 **Download [progress.html](progress.html) and open it in a browser.** On GitHub, use the download button on the file page. This one file works offline without Git, Python, an account or a connection to an AI service.
 

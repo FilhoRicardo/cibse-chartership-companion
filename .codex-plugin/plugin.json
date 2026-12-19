@@ -1,0 +1,9 @@
+{
+  "name": "cibse",
+  "version": "0.3.0",
+  "description": "CIBSE Chartership Companion. Set up a private Notion journey, explore CIBSE routes, record decisions, review evidence and practise for professional review. Try a fictional demo without Notion.",
+  "author": {
+    "name": "CIBSE Chartership Companion contributors"
+  },
+  "skills": "./skills/"
+}

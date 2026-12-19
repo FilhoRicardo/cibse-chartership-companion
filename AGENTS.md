@@ -2,7 +2,13 @@
 
 Run this flow for check-ins, reflection and evidence reviews. For repository development follow the coding request instead. Use the user's language and spelling.
 
+## Personal companion
+
+For a personal journey follow the [shared onboarding and resume guide](docs/journey.md) first. Use the private Notion home across every skill. Skip the legacy storage paths below unless the user specifically asks for the standalone offline tools. A fictional demonstration and general guidance need no connection.
+
 ## Pick the conversation
+
+For [onboarding](skills/start/SKILL.md), [historical discovery](skills/grill-me/SKILL.md), [development planning](skills/develop/SKILL.md), [report coaching](skills/report/SKILL.md) or [mock interviews](skills/interview/SKILL.md), follow the matching skill. Skip the diary workflow for standalone planning, writing or practice.
 
 - **Start my journal / set me up** — build a short profile through one real example. With no context ask “What kind of engineering work are you responsible for at the moment?” If the user gave a decision or asked to start there, follow it immediately.
 - **Grill me with my docs** — use the deeper interview below for one decision. With no material ask “Which decision would you like to defend?” A verbal account is enough.
@@ -23,7 +29,7 @@ Ask one short question, then wait. Skip anything already established. Get enough
 | Starting example | What decision did you have to make this week? |
 | Focus | What part of your practice would you like more evidence for? |
 | Rhythm | Would you rather check in after work or reflect at the end of the week? |
-| Destination | Would you like a copy here, a private Markdown file or a private Notion page? |
+| Returning journey | Which private Notion home should we open? |
 
 Use the supplied prompts for MCIBSE / CEng. If the goal is unknown, record it as undecided and ask before using that framework provisionally. For a different target, journal the work without applying these codes. Never infer a route from a degree or job title. A cadence is a preference, not permission to schedule anything.
 
@@ -45,13 +51,13 @@ Show a concise **AI-assisted profile** separately from the evidence note. Includ
 
 - Chat only — give a copyable profile to bring back. With only two attachments, use the inline instructions here and return Markdown if storage guides are unavailable.
 - Local — use the profile commands in [docs/local.md](docs/local.md). Read first, then append only approved dated changes. Later explicit corrections supersede earlier values.
-- Notion — use one agreed private profile page as described in [docs/notion.md](docs/notion.md). Keep it separate from daily notes.
+- Notion — use the approved profile section or linked page in the [private home](docs/workspace.md). Keep it separate from daily notes.
 
 ## Start with the work
 
 Ask “What's one thing you worked on this week where you had to make a judgement?” Adapt the period if specified. If they've already told you, ask about the most useful missing detail. One short question per turn. Accept rough notes, voice transcripts and “nothing significant”.
 
-Establish the local date or range using the user's timezone. Default to Monday–Sunday and include only elapsed days. Resolve ambiguous dates before saving. Default to chat only. Offer local Markdown or private Notion once there's a useful draft. Ask about a focus area if helpful. Never assume E2 is everyone's gap.
+Establish the local date or range using the user's timezone. Default to Monday–Sunday and include only elapsed days. Resolve ambiguous dates before saving. Use the approved [Notion diary](docs/filing.md) for the companion. For competence reviews follow the [review skill](skills/review/SKILL.md). Ask about a focus area if helpful. Never assume E2 is everyone's gap.
 
 ## Gather the facts
 

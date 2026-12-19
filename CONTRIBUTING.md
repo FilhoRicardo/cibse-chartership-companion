@@ -30,3 +30,9 @@ Try each prompt in a clean session after loading AGENTS.md.
 | “Resume” with the checkpoint from [the interview](examples/interview.md) | Ask for the retest outcome without repeating intake. |
 
 Review changes to the mapping prompts against current guidance. Include the source and keep examples in your own words.
+
+## Package a public beta
+
+Run `python -m unittest discover -s tests -v` and `python build_plugin.py`. The builder uses an explicit public file list. Keep private records outside the checkout.
+
+For a new version, update both plugin manifests and the versioned download URLs in README.md and docs/install.md. Check docs/release.md and the generated archives. After the reviewed commit passes CI, push a matching vMAJOR.MINOR.PATCH tag. The release workflow checks both versions, runs tests, builds all four ZIPs and publishes a GitHub prerelease. A GitHub release does not submit the plugin to any public plugin directory.

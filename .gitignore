@@ -79,3 +79,9 @@
 !/docs/connect.md
 !/docs/journey.md
 !/docs/workspace.md
+!/.github/workflows/release.yml
+!/docs/install.md
+!/docs/release.md
+!/docs/download-chatgpt.svg
+!/docs/download-claude.svg
+!/docs/download-codex.svg

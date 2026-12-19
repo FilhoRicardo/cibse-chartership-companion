@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="58" viewBox="0 0 216 58" role="img" aria-label="Download Claude ZIP">
+  <rect width="216" height="58" rx="11" fill="#944122"/>
+  <g stroke="white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 17v16m-7-7 7 7 7-7M17 35v5h22v-5"/>
+  </g>
+  <g fill="white" font-family="Arial, Helvetica, sans-serif">
+    <text x="54" y="25" font-size="17" font-weight="700">Claude</text>
+    <text x="54" y="43" font-size="13">Download ZIP</text>
+  </g>
+</svg>

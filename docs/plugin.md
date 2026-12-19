@@ -4,6 +4,8 @@ Say **“Let's start my chartership journey.”** Choose a new private Notion ho
 
 ## Install from a local archive
 
+- **ChatGPT web** — keep `cibse-chatgpt.zip` closed and use the ZIP upload option in **Plugins → Add** where available.
+- **Claude** — use the custom plugin upload under **Customize → Plugins** where available with `cibse-claude.zip`.
 - **Claude Code** — extract `cibse-claude.zip` or `cibse-plugin.zip`. Open a terminal in the folder containing this guide and run `claude --plugin-dir .`. Start with `/cibse:start`.
 - **Codex CLI** — extract `cibse-codex.zip` to a folder you can keep. In that folder run `codex plugin marketplace add .` then `codex plugin add cibse@chartership-tools`. Start a new session and ask the companion to get you started.
 - **Portable** — `cibse-plugin.zip` contains both plugin manifests for hosts that accept a plugin folder. The Codex marketplace is included only in the Codex archive.

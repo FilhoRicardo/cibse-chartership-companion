@@ -1,28 +1,30 @@
 # CIBSE Chartership Companion
 
-*One decision closer to chartership.*
+Turn everyday engineering decisions into a private diary of evidence for MCIBSE / CEng. The companion asks one question at a time, suggests competences and helps you prepare for professional review.
 
-**Public beta · v0.3.0** — [Install the Claude or Codex plugin](docs/plugin.md) and try a fictional example before connecting Notion. Live Notion filing and Claude conversations still need real-world testing. Check suggested mappings against current CIBSE guidance and keep confidential project details out of chat and GitHub issues.
+## Choose your assistant
 
-This independent project is unaffiliated with CIBSE or the Engineering Council.
+[![Download ChatGPT ZIP](docs/download-chatgpt.svg)](https://github.com/FilhoRicardo/cibse-chartership-companion/releases/download/v0.3.1/cibse-chatgpt.zip) [![Download Claude ZIP](docs/download-claude.svg)](https://github.com/FilhoRicardo/cibse-chartership-companion/releases/download/v0.3.1/cibse-claude.zip) [![Download Codex CLI ZIP](docs/download-codex.svg)](https://github.com/FilhoRicardo/cibse-chartership-companion/releases/download/v0.3.1/cibse-codex.zip)
+
+**ChatGPT web** and **Claude** users can upload the ZIP where their account allows it. **Codex CLI** users extract the ZIP first. [Follow the illustrated installation guide](docs/install.md) · [All v0.3.1 beta downloads](https://github.com/FilhoRicardo/cibse-chartership-companion/releases/tag/v0.3.1)
+
+### Start a conversation
+
+> Let's start my chartership journey.
+
+Try a **fictional demo** with no account setup in Notion, or [connect Notion](docs/connect.md) to start your personal journey. Choose a private page, review the [proposed layout](docs/workspace.md) and tell the companion about one decision. Save the private page link to resume in another chat.
+
+[Explore all eight skills](docs/plugin.md) · [Read a sample diary entry](examples/pump.md) · [Check the competence prompts](docs/competences.md)
+
+**Public beta** · Independent of CIBSE and the Engineering Council. Verify suggestions against current guidance. Live Notion filing and Claude conversations still need real-world testing. Keep confidential project details out of chat and GitHub issues.
+
+## Explore the fictional engineering story
 
 ![CIBSE Chartership Companion demo showing two classrooms with identical temperature readings](docs/companion.png)
 
 [**Open the interactive story**](index.html) · [**Start your journal**](progress.html) · [Design and demo guide](docs/identity.md)
 
 Try Maya’s investigation at Alder School. Compare two temperature sources, choose your questions and follow the evidence from January to June. The scripted story uses fictional records. Download and open `index.html` in your browser to try it offline. Keep `progress.html` beside it to open the working journal. If you have the full project folder, you can also open the Notion guide.
-
-Turn a five-minute conversation about your engineering work into a dated record of decisions, outcomes and possible evidence for MCIBSE / CEng.
-
-## Use the companion as a plugin
-
-Say **“Let's start my chartership journey.”** The plugin guides you through [connecting Notion](docs/connect.md), choosing a private [workspace](docs/workspace.md), exploring your CIBSE goal and recording a first decision. For a preview without Notion, ask for a fictional demo.
-
-See the [installation guide and eight example conversations](docs/plugin.md). Start with `/cibse:start` in Claude Code or ask the companion to explore your CV, record a decision, cross-check evidence, plan development, critique a report or run a mock interview.
-
-Run `python build_plugin.py` to build `cibse-claude.zip`, `cibse-codex.zip` (includes a local marketplace) and `cibse-plugin.zip` (portable). Each contains the same eight skills and public reference material. Use the archive for your host.
-
-The assistant uses your existing connector on request. There is no background sync. Save the private diary link for future chats. A confirmed code records your judgement. Evidence verification is tracked separately inside each entry.
 
 ## Separate offline tools and attachment exercises
 

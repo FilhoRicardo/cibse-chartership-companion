@@ -2,7 +2,7 @@
 
 import json
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 SKILLS = ("start", "journal", "grill-me", "notion", "review", "develop", "report", "interview")
@@ -12,7 +12,28 @@ SHARED = (
     "docs/journey.md", "docs/workspace.md", "LICENSE",
 )
 OUTPUTS = {"portable": "cibse-plugin.zip", "claude": "cibse-claude.zip",
-           "codex": "cibse-codex.zip"}
+           "codex": "cibse-codex.zip", "chatgpt": "cibse-chatgpt.zip"}
+
+
+def chatgpt_manifest():
+    data = json.loads((ROOT / ".codex-plugin/plugin.json").read_bytes())
+    data.pop("skills")
+    data["$schema"] = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+    data["repository"] = "https://github.com/FilhoRicardo/cibse-chartership-companion"
+    data["license"] = "MIT"
+    data["extensions"] = {"com.openai": {"interface": {
+        "displayName": "CIBSE Chartership Companion",
+        "shortDescription": "Keep a Notion diary and review your CIBSE evidence.",
+    }}}
+    return data
+
+
+def write(archive, name, content):
+    # Keep archives independent of checkout dates, operating system and line endings.
+    info = ZipInfo(name)
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    archive.writestr(info, content, compress_type=ZIP_DEFLATED)
 
 
 def build(destination, host="portable"):
@@ -20,6 +41,8 @@ def build(destination, host="portable"):
         raise ValueError(host)
     prefix = "plugins/cibse/" if host == "codex" else ""
     with ZipFile(destination, "w", compression=ZIP_DEFLATED) as archive:
+        if host == "chatgpt":
+            write(archive, "plugin.json", json.dumps(chatgpt_manifest(), indent=2))
         if host == "codex":
             marketplace = {
                 "name": "chartership-tools",
@@ -30,14 +53,15 @@ def build(destination, host="portable"):
                     "category": "Productivity",
                 }],
             }
-            archive.writestr(".agents/plugins/marketplace.json", json.dumps(marketplace, indent=2))
-        archive.write(ROOT / "docs/plugin.md", "README.md")
+            write(archive, ".agents/plugins/marketplace.json", json.dumps(marketplace, indent=2))
+        if host != "chatgpt":
+            write(archive, "README.md", (ROOT / "docs/plugin.md").read_text("utf8"))
         for target in ("codex", "claude"):
             if host in ("portable", target):
                 name = f".{target}-plugin/plugin.json"
-                archive.write(ROOT / name, prefix + name)
+                write(archive, prefix + name, (ROOT / name).read_text("utf8"))
         for name in SHARED:
-            archive.write(ROOT / name, prefix + name)
+            write(archive, prefix + name, (ROOT / name).read_text("utf8"))
 
 
 if __name__ == "__main__":

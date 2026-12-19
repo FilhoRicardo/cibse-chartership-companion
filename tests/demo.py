@@ -64,7 +64,7 @@ def run():
         assert not errors, errors
         assert all(r.startswith("file:") for r in requests), requests
         browser.close()
-        print("Offline Fieldnote demo passed")
+        print("Offline CIBSE Chartership Companion demo passed")
 
 
 if __name__ == "__main__":

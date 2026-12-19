@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="750" viewBox="0 0 900 750" role="img" aria-labelledby="title description">
-  <title id="title">CIBSE Journal — your first check-in</title>
+  <title id="title">CIBSE Chartership Companion — your first check-in</title>
   <desc id="description">Attach the two guides in chat or open the repository in a file-aware agent. Ask for a check-in. Describe one decision, review the suggested competences and keep the note privately. Repeat daily or weekly.</desc>
   <defs>
     <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#08786c"/></marker>
@@ -13,7 +13,7 @@
     </style>
   </defs>
   <rect width="900" height="750" rx="20" fill="#f3f7f8"/>
-  <text x="40" y="46" class="label">CIBSE JOURNAL   /   FIRST CHECK-IN</text>
+  <text x="40" y="46" class="label">CIBSE CHARTERSHIP COMPANION   /   FIRST CHECK-IN</text>
   <text x="40" y="88" font-size="32" font-weight="700">Start with the AI tool you already use</text>
   <g text-anchor="middle">
     <rect class="card" x="40" y="116" width="388" height="114" rx="14"/>

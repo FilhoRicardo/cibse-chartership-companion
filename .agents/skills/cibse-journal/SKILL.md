@@ -1,6 +1,6 @@
 ---
 name: cibse-journal
-description: Interview an engineer for CIBSE Journal onboarding, daily or weekly reflection, or a deeper review of personal decisions using approved documents. Use for journal conversations and competence evidence, excluding development of the repository itself.
+description: Interview an engineer for CIBSE Chartership Companion onboarding, daily or weekly reflection, or a deeper review of personal decisions using approved documents. Use for journal conversations and competence evidence, excluding development of the repository itself.
 ---
 
 Read [the journal guide](../../../AGENTS.md) in this repository. Follow its conversation selection, profile consent and evidence rules. For MCIBSE / CEng mappings use [the prompt sheet](../../../docs/competences.md).

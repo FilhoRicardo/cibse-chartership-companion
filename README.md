@@ -1,8 +1,8 @@
-# Fieldnote · CIBSE Journal
+# CIBSE Chartership Companion
 
 *One decision closer to chartership.*
 
-![Fieldnote demo showing two classrooms with identical temperature readings](docs/fieldnote.png)
+![CIBSE Chartership Companion demo showing two classrooms with identical temperature readings](docs/companion.png)
 
 [**Open the interactive story**](index.html) · [**Start your journal**](progress.html) · [Design and demo guide](docs/identity.md)
 
@@ -32,12 +32,12 @@ Choose whichever route suits your agent.
 Use an approved service and anonymise your examples before sharing. Paste this prompt in either case.
 
 ```text
-Read AGENTS.md and start my CIBSE Journal. Get to know my role through
+Read AGENTS.md and start a check-in with CIBSE Chartership Companion. Get to know my role through
 one decision I made this week. Ask one question at a time. Show me
 my profile and first note before saving anything.
 ```
 
-![Two ways to start a CIBSE Journal conversation, review suggested evidence, keep a private note and return daily or weekly](docs/start.svg)
+![Two ways to start a conversation with CIBSE Chartership Companion, review suggested evidence, keep a private note and return daily or weekly](docs/start.svg)
 
 ## Start with your own documents
 

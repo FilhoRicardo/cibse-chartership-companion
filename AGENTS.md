@@ -1,4 +1,4 @@
-# CIBSE Journal agent guide
+# CIBSE Chartership Companion agent guide
 
 Run this flow for check-ins, reflection and evidence reviews. For repository development follow the coding request instead. Use the user's language and spelling.
 

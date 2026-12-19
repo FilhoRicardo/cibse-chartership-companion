@@ -1,8 +1,8 @@
-# Fieldnote · CIBSE Journal
+# CIBSE Chartership Companion
 
 **One decision closer to chartership.** The product starts with an engineer's own account. The test of a good note is whether the engineer can explain what they chose, why, and what they know about the outcome.
 
-Fieldnote is the working product name. Use CIBSE Journal as a description of its purpose and retain the independent-project disclaimer. The name has not been cleared for trademark or domain availability. Existing skill names and private file locations stay unchanged.
+CIBSE Chartership Companion is the working product name. Retain the independent-project disclaimer. Keep “CIBSE Journal” for dated notes and Notion lookups. The name has not been cleared for trademark or domain availability. Existing skill names and private file locations stay unchanged.
 
 ## A two-minute demonstration
 

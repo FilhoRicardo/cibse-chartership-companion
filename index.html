@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Fieldnote — A CIBSE journal for engineers</title>
+<title>CIBSE Chartership Companion</title>
 <style>
 :root{--ink:#103c36;--paper:#f8f6ec;--line:#c9d1c5;--red:#bd411e;--lime:#d8f48c;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -126,14 +126,19 @@ footer .small{max-width:570px}
 @media(max-width:780px){.hero,.demo,.journey,.paths{grid-template-columns:1fr;gap:32px}.hero{padding:52px 0 35px}.hero h1{font-size:clamp(52px,11vw,77px);margin:20px 0}.lead{max-width:520px}nav>a:not(.btn){display:none}.wrap{width:89%}header{height:73px}.logo{font-size:24px;gap:6px}.logo svg{width:30px}nav .btn{padding:10px 12px;font-size:14px;gap:8px}.hero figure{max-width:590px;margin:auto}.months{grid-template-columns:repeat(3,1fr);row-gap:12px}.months button{font-size:13px;padding:8px 4px}.months b{font-size:23px}.paper{margin-right:8px}#record{min-height:0}.paths{gap:30px}.eyebrow{font-size:11px}.actions{margin-top:23px}.meta{font-size:10px}.hero .small{font-size:13px}}
 @media(max-width:390px){.hero h1{font-size:13vw}.hero .actions{gap:12px}.actions .plain{font-size:14px}.btn{gap:9px}.logo{font-size:22px}.line{flex-wrap:wrap;gap:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.logo{font-size:clamp(18px,2vw,26px);letter-spacing:-.045em;line-height:1.04}
+.logo svg{flex:none}
+@media(min-width:781px) and (max-width:970px){nav{gap:13px;font-size:13px}.logo{max-width:230px}}
+@media(max-width:600px){header .logo{max-width:210px;font-size:17px}nav .btn{white-space:nowrap}header{gap:8px}}
+@media(max-width:365px){header .logo{font-size:15px}header .logo svg{width:24px}nav .btn{font-size:13px;padding:10px 8px}nav .btn i{display:none}}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="logo" href="#top" id="top"><svg viewBox="0 0 40 42" aria-hidden="true"><path fill="#103c36" d="M1 7 19 14V40L1 32ZM21 14 39 7V16L21 23ZM21 26 35 20V28L21 34Z"/><path fill="#d85328" d="M5 4 15 0 32 7 21 11Z"/></svg>Fieldnote</a>
+<header class="wrap"><a class="logo" href="#top" id="top"><svg viewBox="0 0 40 42" aria-hidden="true"><path fill="#103c36" d="M1 7 19 14V40L1 32ZM21 14 39 7V16L21 23ZM21 26 35 20V28L21 34Z"/><path fill="#d85328" d="M5 4 15 0 32 7 21 11Z"/></svg>CIBSE Chartership Companion</a>
 <nav aria-label="Main"><a href="#interview">The interview</a><a href="#journey">Six months</a><a href="#start">How to start</a><a class="btn" href="progress.html">Open journal <i aria-hidden="true">↗</i></a></nav></header>
 <main>
 <section class="hero wrap">
-<div><div class="eyebrow">CIBSE Journal &nbsp; / &nbsp; MCIBSE · CEng</div>
+<div><div class="eyebrow">Independent journal &nbsp; / &nbsp; MCIBSE · CEng</div>
 <h1>One decision<br>closer to<br><em>chartership.</em></h1>
 <p class="lead">Turn everyday engineering decisions into a private record of what you did, why it mattered and which competences it could support.</p>
 <div class="actions"><a class="btn" href="#interview">Try the interview <i aria-hidden="true">↓</i></a><a class="plain" href="#journey">See six months →</a></div>
@@ -288,7 +293,7 @@ $('bms').onclick=()=>compare(false);$('logs').onclick=()=>compare(true);
 <div id="options" class="options"></div>
 <a id="next" class="btn" href="#journey" hidden>Follow Maya’s next five months <i>↓</i></a>
 </div></div>
-<article class="paper" aria-label="Live draft"><div class="line"><span class="meta">Fieldnote / 001</span><span class="meta">14 Jan</span></div>
+<article class="paper" aria-label="Live draft"><div class="line"><span class="meta">Journal / 001</span><span class="meta">14 Jan</span></div>
 <h3>Alder School · Controls</h3>
 <div id="entry" class="ruled" aria-live="polite"></div>
 <div class="notes"><div><span class="tag pending" id="badge"></span></div>
@@ -332,7 +337,7 @@ $('bms').onclick=()=>compare(false);$('logs').onclick=()=>compare(true);
 <p id="feedback" aria-live="polite"></p>
 <button id="done" class="btn" hidden>Return to the journal</button>
 </dialog>
-<footer><div class="wrap"><a class="logo" href="#top">Fieldnote ↑</a><p class="small">An independent, open-source CIBSE journal for engineers. No affiliation with CIBSE or the Engineering Council. All demonstration records are fictional.</p></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top">Back to top ↑</a><p class="small">An independent, open-source CIBSE journal for engineers. No affiliation with CIBSE or the Engineering Council. All demonstration records are fictional.</p></div></footer>
 <script>
 const questions=[
  ['What did you personally decide?','I asked the team to hold off on tuning the heating curve. I chose the test. The contractor handled any changes to the controls.','I recommended delaying the heating adjustment and chose how to test the readings.'],

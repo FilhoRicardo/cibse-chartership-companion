@@ -2,6 +2,10 @@
 
 *One decision closer to chartership.*
 
+**Public beta · v0.3.0** — [Install the Claude or Codex plugin](docs/plugin.md) and try a fictional example before connecting Notion. Live Notion filing and Claude conversations still need real-world testing. Check suggested mappings against current CIBSE guidance and keep confidential project details out of chat and GitHub issues.
+
+This independent project is unaffiliated with CIBSE or the Engineering Council.
+
 ![CIBSE Chartership Companion demo showing two classrooms with identical temperature readings](docs/companion.png)
 
 [**Open the interactive story**](index.html) · [**Start your journal**](progress.html) · [Design and demo guide](docs/identity.md)
